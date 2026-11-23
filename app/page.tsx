@@ -448,7 +448,7 @@ function OverviewBody() {
             </>
           ) : (
             <>
-              <h2 id="nextExamTitle">{liveAttendance ? "No upcoming exam on the tentative sheet" : "Connect IMS to see your exam dates"}</h2>
+              <h2 id="nextExamTitle">{liveAttendance ? "No upcoming exam on the final sheet" : "Connect IMS to see your exam dates"}</h2>
               <p className="nestHeroMeta">
                 {liveAttendance
                   ? "Your current subjects are matched against the official COE date sheet."
@@ -647,9 +647,9 @@ function OverviewBody() {
           <div className="nestSectionHead">
             <div>
               <p className="nestKicker">Exam schedule</p>
-              <h2 id="examScheduleTitle">Tentative end-sem sheet</h2>
+              <h2 id="examScheduleTitle">Final end-sem sheet</h2>
             </div>
-            <span className="nestTag">Tentative</span>
+            <span className="nestTag">Final</span>
           </div>
 
           {!attendanceReady ? (
@@ -663,7 +663,7 @@ function OverviewBody() {
           ) : !studentExams.length ? (
             <div className="nestEmpty nestEmptyOnCard">
               <CalendarDays size={22} aria-hidden="true" />
-              <div><b>No exams on the tentative sheet</b><p>Your current subjects are practical or continuous-evaluation courses.</p></div>
+              <div><b>No exams on the final sheet</b><p>Your current subjects are practical or continuous-evaluation courses.</p></div>
             </div>
           ) : (
             <>

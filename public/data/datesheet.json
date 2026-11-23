@@ -1,7 +1,7 @@
 {
-  "title": "Tentative Date Sheet End Sem (ODD) Sem 2026-27",
-  "noticeNumber": "F. No. 220(298)/Mid & End 2026-27/2026/Exam/NSUT/1002",
-  "noticeDate": "06/11/2026",
+  "title": "Final Date Sheet End Sem (ODD) Sem 2026-27",
+  "noticeNumber": "F. No. 220(298)/Mid & End 2026-27/2026/Exam/NSUT/1067",
+  "noticeDate": "19/11/2026",
   "shiftTimings": {
     "Shift 1": "10:00 AM - 01:00 PM",
     "Shift 2": "02:00 PM - 05:00 PM"
@@ -32,7 +32,7 @@
     {
       "degree": "B.Tech.",
       "semester": 1,
-      "code": "FCCS002",
+      "code": "FCCS0102",
       "name": "Computer Programming",
       "date": "26-11-2026",
       "isoDate": "2026-11-26",
@@ -42,7 +42,7 @@
     {
       "degree": "B.Tech.",
       "semester": 1,
-      "code": "FCCS0102",
+      "code": "FCCS002",
       "name": "Computer Programming",
       "date": "26-11-2026",
       "isoDate": "2026-11-26",
@@ -312,6 +312,16 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
+      "code": "COCSC301",
+      "name": "Operating Systems",
+      "date": "25-11-2026",
+      "isoDate": "2026-11-25",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 3,
       "code": "CACSC301",
       "name": "Operating Systems",
       "date": "25-11-2026",
@@ -332,26 +342,6 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "COCSC301",
-      "name": "Operating Systems",
-      "date": "25-11-2026",
-      "isoDate": "2026-11-25",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 3,
-      "code": "INMTC301",
-      "name": "Optimization Principles and Techniques",
-      "date": "25-11-2026",
-      "isoDate": "2026-11-25",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 3,
       "code": "ITMTC04",
       "name": "Optimization Principles and Techniques",
       "date": "25-11-2026",
@@ -363,6 +353,16 @@
       "degree": "B.Tech.",
       "semester": 3,
       "code": "ITMTC301",
+      "name": "Optimization Principles and Techniques",
+      "date": "25-11-2026",
+      "isoDate": "2026-11-25",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 3,
+      "code": "INMTC301",
       "name": "Optimization Principles and Techniques",
       "date": "25-11-2026",
       "isoDate": "2026-11-25",
@@ -452,16 +452,6 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "CMCSC302",
-      "name": "Database Management System",
-      "date": "27-11-2026",
-      "isoDate": "2026-11-27",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 3,
       "code": "COCSC302",
       "name": "Database Management System",
       "date": "27-11-2026",
@@ -472,7 +462,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "INITC302",
+      "code": "CMCSC302",
       "name": "Database Management System",
       "date": "27-11-2026",
       "isoDate": "2026-11-27",
@@ -502,6 +492,16 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
+      "code": "INITC302",
+      "name": "Database Management System",
+      "date": "27-11-2026",
+      "isoDate": "2026-11-27",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 3,
       "code": "CACSC302",
       "name": "Database Management Systems",
       "date": "27-11-2026",
@@ -512,7 +512,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "CBCPC302",
+      "code": "CDCSC302",
       "name": "Database Management Systems",
       "date": "27-11-2026",
       "isoDate": "2026-11-27",
@@ -522,7 +522,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "CDCSC302",
+      "code": "CBCPC302",
       "name": "Database Management Systems",
       "date": "27-11-2026",
       "isoDate": "2026-11-27",
@@ -572,16 +572,6 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "EAEPC302",
-      "name": "Signals and Systems",
-      "date": "27-11-2026",
-      "isoDate": "2026-11-27",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 3,
       "code": "ECECC302",
       "name": "Signals and Systems",
       "date": "27-11-2026",
@@ -603,6 +593,16 @@
       "degree": "B.Tech.",
       "semester": 3,
       "code": "VTECC302",
+      "name": "Signals and Systems",
+      "date": "27-11-2026",
+      "isoDate": "2026-11-27",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 3,
+      "code": "EAEPC302",
       "name": "Signals and Systems",
       "date": "27-11-2026",
       "isoDate": "2026-11-27",
@@ -642,16 +642,6 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "INITC303",
-      "name": "Computer System Organization",
-      "date": "01-12-2026",
-      "isoDate": "2026-12-01",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 3,
       "code": "ITITC303",
       "name": "Computer System Organization",
       "date": "01-12-2026",
@@ -662,7 +652,17 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "CACSC303",
+      "code": "INITC303",
+      "name": "Computer System Organization",
+      "date": "01-12-2026",
+      "isoDate": "2026-12-01",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 3,
+      "code": "COCSC303",
       "name": "Design and Analysis of Algorithms",
       "date": "01-12-2026",
       "isoDate": "2026-12-01",
@@ -672,7 +672,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "CBCPC303",
+      "code": "CACSC303",
       "name": "Design and Analysis of Algorithms",
       "date": "01-12-2026",
       "isoDate": "2026-12-01",
@@ -692,7 +692,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "CICPC303",
+      "code": "CBCPC303",
       "name": "Design and Analysis of Algorithms",
       "date": "01-12-2026",
       "isoDate": "2026-12-01",
@@ -702,7 +702,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "COCSC303",
+      "code": "CICPC303",
       "name": "Design and Analysis of Algorithms",
       "date": "01-12-2026",
       "isoDate": "2026-12-01",
@@ -752,16 +752,6 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "EAEPC303",
-      "name": "Probability Theory and Random Process",
-      "date": "01-12-2026",
-      "isoDate": "2026-12-01",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 3,
       "code": "ECECC303",
       "name": "Probability Theory and Random Process",
       "date": "01-12-2026",
@@ -773,6 +763,16 @@
       "degree": "B.Tech.",
       "semester": 3,
       "code": "VTECC303",
+      "name": "Probability Theory and Random Process",
+      "date": "01-12-2026",
+      "isoDate": "2026-12-01",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 3,
+      "code": "EAEPC303",
       "name": "Probability Theory and Random Process",
       "date": "01-12-2026",
       "isoDate": "2026-12-01",
@@ -832,7 +832,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "INITC304",
+      "code": "ITITC304",
       "name": "Advance Programming",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
@@ -842,7 +842,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "ITITC304",
+      "code": "INITC304",
       "name": "Advance Programming",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
@@ -882,6 +882,16 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
+      "code": "COCSC304",
+      "name": "Computer Architecture & Organization",
+      "date": "03-12-2026",
+      "isoDate": "2026-12-03",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 3,
       "code": "CACSC304",
       "name": "Computer Architecture & Organization",
       "date": "03-12-2026",
@@ -893,16 +903,6 @@
       "degree": "B.Tech.",
       "semester": 3,
       "code": "CDCSC304",
-      "name": "Computer Architecture & Organization",
-      "date": "03-12-2026",
-      "isoDate": "2026-12-03",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 3,
-      "code": "COCSC304",
       "name": "Computer Architecture & Organization",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
@@ -1012,7 +1012,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "EAEPC304",
+      "code": "ECECC304",
       "name": "Microelectronics Circuits and Applications",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
@@ -1022,7 +1022,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "ECECC304",
+      "code": "EAEPC304",
       "name": "Microelectronics Circuits and Applications",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
@@ -1062,36 +1062,6 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "EEEEC07",
-      "name": "Electrical Machine I",
-      "date": "04-12-2026",
-      "isoDate": "2026-12-04",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 3,
-      "code": "EEEEC304",
-      "name": "Electrical Machines-I",
-      "date": "04-12-2026",
-      "isoDate": "2026-12-04",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 3,
-      "code": "CECWC304",
-      "name": "Structural Analysis",
-      "date": "04-12-2026",
-      "isoDate": "2026-12-04",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 3,
       "code": "BTBTC302",
       "name": "Cell Biology",
       "date": "07-12-2026",
@@ -1102,7 +1072,7 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "EAEPC305",
+      "code": "EEECC08",
       "name": "Digital Circuits and Systems",
       "date": "07-12-2026",
       "isoDate": "2026-12-07",
@@ -1122,7 +1092,17 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "EEECC08",
+      "code": "VTECC305",
+      "name": "Digital Circuits and Systems",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 3,
+      "code": "EAEPC305",
       "name": "Digital Circuits and Systems",
       "date": "07-12-2026",
       "isoDate": "2026-12-07",
@@ -1142,8 +1122,18 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "VTECC305",
-      "name": "Digital Circuits and Systems",
+      "code": "EEEEC07",
+      "name": "Electrical Machine I",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 3,
+      "code": "EEEEC304",
+      "name": "Electrical Machines-I",
       "date": "07-12-2026",
       "isoDate": "2026-12-07",
       "shift": "Shift 2",
@@ -1212,6 +1202,16 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
+      "code": "COMTC305",
+      "name": "Probability & Statistics",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 3,
       "code": "CAMTC305",
       "name": "Probability & Statistics",
       "date": "07-12-2026",
@@ -1242,8 +1242,8 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "COMTC305",
-      "name": "Probability & Statistics",
+      "code": "ITECC305",
+      "name": "Probability and Stochastic Processes",
       "date": "07-12-2026",
       "isoDate": "2026-12-07",
       "shift": "Shift 2",
@@ -1262,8 +1262,8 @@
     {
       "degree": "B.Tech.",
       "semester": 3,
-      "code": "ITECC305",
-      "name": "Probability and Stochastic Processes",
+      "code": "CECWC304",
+      "name": "Structural Analysis",
       "date": "07-12-2026",
       "isoDate": "2026-12-07",
       "shift": "Shift 2",
@@ -1312,6 +1312,16 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
+      "code": "COCSC501",
+      "name": "Computer Networks",
+      "date": "23-11-2026",
+      "isoDate": "2026-11-23",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 5,
       "code": "CACSC501",
       "name": "Computer Networks",
       "date": "23-11-2026",
@@ -1333,16 +1343,6 @@
       "degree": "B.Tech.",
       "semester": 5,
       "code": "CMCSC501",
-      "name": "Computer Networks",
-      "date": "23-11-2026",
-      "isoDate": "2026-11-23",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 5,
-      "code": "COCSC501",
       "name": "Computer Networks",
       "date": "23-11-2026",
       "isoDate": "2026-11-23",
@@ -1472,7 +1472,7 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "INITC501",
+      "code": "ITITC501",
       "name": "Theory of Computation",
       "date": "23-11-2026",
       "isoDate": "2026-11-23",
@@ -1482,7 +1482,7 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "ITITC501",
+      "code": "INITC501",
       "name": "Theory of Computation",
       "date": "23-11-2026",
       "isoDate": "2026-11-23",
@@ -1602,7 +1602,7 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "INITC502",
+      "code": "ITITC502",
       "name": "Number Theory and Cryptography",
       "date": "26-11-2026",
       "isoDate": "2026-11-26",
@@ -1612,7 +1612,7 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "ITITC502",
+      "code": "INITC502",
       "name": "Number Theory and Cryptography",
       "date": "26-11-2026",
       "isoDate": "2026-11-26",
@@ -1732,16 +1732,6 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "INITC503",
-      "name": "Artificial Intelligence",
-      "date": "30-11-2026",
-      "isoDate": "2026-11-30",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 5,
       "code": "ITITC16",
       "name": "Artificial Intelligence",
       "date": "30-11-2026",
@@ -1753,6 +1743,16 @@
       "degree": "B.Tech.",
       "semester": 5,
       "code": "ITITC503",
+      "name": "Artificial Intelligence",
+      "date": "30-11-2026",
+      "isoDate": "2026-11-30",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 5,
+      "code": "INITC503",
       "name": "Artificial Intelligence",
       "date": "30-11-2026",
       "isoDate": "2026-11-30",
@@ -1882,6 +1882,16 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
+      "code": "COCSC503",
+      "name": "Soft Computing",
+      "date": "30-11-2026",
+      "isoDate": "2026-11-30",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 5,
       "code": "CACSC503",
       "name": "Soft Computing",
       "date": "30-11-2026",
@@ -1903,16 +1913,6 @@
       "degree": "B.Tech.",
       "semester": 5,
       "code": "CMCSC503",
-      "name": "Soft Computing",
-      "date": "30-11-2026",
-      "isoDate": "2026-11-30",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 5,
-      "code": "COCSC503",
       "name": "Soft Computing",
       "date": "30-11-2026",
       "isoDate": "2026-11-30",
@@ -2032,16 +2032,6 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "EAEPC504",
-      "name": "Embedded System Design",
-      "date": "02-12-2026",
-      "isoDate": "2026-12-02",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 5,
       "code": "ECECC17",
       "name": "Embedded System Design",
       "date": "02-12-2026",
@@ -2072,6 +2062,16 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
+      "code": "EAEPC504",
+      "name": "Embedded System Design",
+      "date": "02-12-2026",
+      "isoDate": "2026-12-02",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 5,
       "code": "CMMTC17",
       "name": "Financial Engineering",
       "date": "02-12-2026",
@@ -2092,7 +2092,7 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "CDCSC504",
+      "code": "COCSC504",
       "name": "Information and Data Security",
       "date": "02-12-2026",
       "isoDate": "2026-12-02",
@@ -2102,7 +2102,7 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "COCSC504",
+      "code": "CDCSC504",
       "name": "Information and Data Security",
       "date": "02-12-2026",
       "isoDate": "2026-12-02",
@@ -2122,16 +2122,6 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "INITC504",
-      "name": "Mobile Computing",
-      "date": "02-12-2026",
-      "isoDate": "2026-12-02",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 5,
       "code": "ITITC17",
       "name": "Mobile Computing",
       "date": "02-12-2026",
@@ -2143,6 +2133,16 @@
       "degree": "B.Tech.",
       "semester": 5,
       "code": "ITITC504",
+      "name": "Mobile Computing",
+      "date": "02-12-2026",
+      "isoDate": "2026-12-02",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 5,
+      "code": "INITC504",
       "name": "Mobile Computing",
       "date": "02-12-2026",
       "isoDate": "2026-12-02",
@@ -2452,7 +2452,7 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "INITE503",
+      "code": "ITITE503",
       "name": "Cloud Computing",
       "date": "07-12-2026",
       "isoDate": "2026-12-07",
@@ -2462,7 +2462,7 @@
     {
       "degree": "B.Tech.",
       "semester": 5,
-      "code": "ITITE503",
+      "code": "INITE503",
       "name": "Cloud Computing",
       "date": "07-12-2026",
       "isoDate": "2026-12-07",
@@ -2702,7 +2702,7 @@
     {
       "degree": "B.Tech.",
       "semester": 7,
-      "code": "INITE710",
+      "code": "ITITE710",
       "name": "Green Computing",
       "date": "25-11-2026",
       "isoDate": "2026-11-25",
@@ -2712,7 +2712,7 @@
     {
       "degree": "B.Tech.",
       "semester": 7,
-      "code": "ITITE710",
+      "code": "INITE710",
       "name": "Green Computing",
       "date": "25-11-2026",
       "isoDate": "2026-11-25",
@@ -2962,16 +2962,6 @@
     {
       "degree": "B.Tech.",
       "semester": 7,
-      "code": "EAEPE718",
-      "name": "Business Intelligence",
-      "date": "27-11-2026",
-      "isoDate": "2026-11-27",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 7,
       "code": "BTBTE711",
       "name": "Big Data and AI in Healthcare",
       "date": "01-12-2026",
@@ -3022,6 +3012,16 @@
     {
       "degree": "B.Tech.",
       "semester": 7,
+      "code": "COCSE741",
+      "name": "Information Retrieval System",
+      "date": "01-12-2026",
+      "isoDate": "2026-12-01",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 7,
       "code": "CDCSE741",
       "name": "Information Retrieval System",
       "date": "01-12-2026",
@@ -3033,16 +3033,6 @@
       "degree": "B.Tech.",
       "semester": 7,
       "code": "CMCSE741",
-      "name": "Information Retrieval System",
-      "date": "01-12-2026",
-      "isoDate": "2026-12-01",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "B.Tech.",
-      "semester": 7,
-      "code": "COCSE741",
       "name": "Information Retrieval System",
       "date": "01-12-2026",
       "isoDate": "2026-12-01",
@@ -3122,6 +3112,16 @@
     {
       "degree": "B.Tech.",
       "semester": 7,
+      "code": "EAEPE718",
+      "name": "Business Intelligence",
+      "date": "01-12-2026",
+      "isoDate": "2026-12-01",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "B.Tech.",
+      "semester": 7,
       "code": "ICICE706",
       "name": "Biomedical Imaging",
       "date": "02-12-2026",
@@ -3162,7 +3162,7 @@
     {
       "degree": "B.Tech.",
       "semester": 7,
-      "code": "CDCSE740",
+      "code": "COCSE740",
       "name": "Multimedia Security and Forensics",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
@@ -3172,7 +3172,7 @@
     {
       "degree": "B.Tech.",
       "semester": 7,
-      "code": "COCSE740",
+      "code": "CDCSE740",
       "name": "Multimedia Security and Forensics",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
@@ -3502,20 +3502,20 @@
     {
       "degree": "BACHELOR OF DESIGN",
       "semester": 3,
-      "code": "BDDNC116",
-      "name": "Game Design",
-      "date": "03-12-2026",
-      "isoDate": "2026-12-03",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "BACHELOR OF DESIGN",
-      "semester": 3,
       "code": "BDDNC117",
       "name": "Documentation and Presentation",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "BACHELOR OF DESIGN",
+      "semester": 3,
+      "code": "BDDNC116",
+      "name": "Game Design",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
       "shift": "Shift 2",
       "time": "02:00 PM - 05:00 PM"
     },
@@ -3682,22 +3682,22 @@
     {
       "degree": "BBA (HONOURS)",
       "semester": 3,
-      "code": "BBHU2101",
-      "name": "Introduction to Data Analytics",
-      "date": "07-12-2026",
-      "isoDate": "2026-12-07",
+      "code": "BBHC2104",
+      "name": "Consumer Behaviour",
+      "date": "03-12-2026",
+      "isoDate": "2026-12-03",
       "shift": "Shift 2",
       "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "BBA (HONOURS)",
       "semester": 3,
-      "code": "BBHC2104",
-      "name": "Consumer Behaviour",
-      "date": "09-12-2026",
-      "isoDate": "2026-12-09",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "code": "BBHU2101",
+      "name": "Introduction to Data Analytics",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "BBA (HONOURS)",
@@ -3724,8 +3724,28 @@
       "semester": 5,
       "code": "BBDS3101",
       "name": "Introduction to Programming (Python)",
-      "date": "26-11-2026",
-      "isoDate": "2026-11-26",
+      "date": "25-11-2026",
+      "isoDate": "2026-11-25",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "BBA (HONOURS)",
+      "semester": 5,
+      "code": "BBHM3103",
+      "name": "Advertisement and Brand Management",
+      "date": "27-11-2026",
+      "isoDate": "2026-11-27",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "BBA (HONOURS)",
+      "semester": 5,
+      "code": "BBHF3102",
+      "name": "Fundamentals of Investing in Stock Market",
+      "date": "27-11-2026",
+      "isoDate": "2026-11-27",
       "shift": "Shift 1",
       "time": "10:00 AM - 01:00 PM"
     },
@@ -3746,26 +3766,6 @@
       "name": "Security Analysis and Portfolio Management",
       "date": "30-11-2026",
       "isoDate": "2026-11-30",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "BBA (HONOURS)",
-      "semester": 5,
-      "code": "BBHM3103",
-      "name": "Advertisement and Brand Management",
-      "date": "02-12-2026",
-      "isoDate": "2026-12-02",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "BBA (HONOURS)",
-      "semester": 5,
-      "code": "BBHF3102",
-      "name": "Fundamentals of Investing in Stock Market",
-      "date": "02-12-2026",
-      "isoDate": "2026-12-02",
       "shift": "Shift 1",
       "time": "10:00 AM - 01:00 PM"
     },
@@ -3804,8 +3804,18 @@
       "semester": 5,
       "code": "BBHS3103",
       "name": "Critical Thinking Skills",
-      "date": "08-12-2026",
-      "isoDate": "2026-12-08",
+      "date": "09-12-2026",
+      "isoDate": "2026-12-09",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "BBA (HONOURS)",
+      "semester": 7,
+      "code": "BBHC4101",
+      "name": "Design Thinking and Innovation",
+      "date": "23-11-2026",
+      "isoDate": "2026-11-23",
       "shift": "Shift 1",
       "time": "10:00 AM - 01:00 PM"
     },
@@ -3814,16 +3824,6 @@
       "semester": 7,
       "code": "BBHM4101",
       "name": "Industrial Marketing",
-      "date": "23-11-2026",
-      "isoDate": "2026-11-23",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "BBA (HONOURS)",
-      "semester": 7,
-      "code": "BBHC4101",
-      "name": "Design Thinking and Innovation",
       "date": "25-11-2026",
       "isoDate": "2026-11-25",
       "shift": "Shift 1",
@@ -3832,50 +3832,20 @@
     {
       "degree": "BBA (HONOURS)",
       "semester": 7,
-      "code": "BBHC4102",
-      "name": "International Business",
-      "date": "27-11-2026",
-      "isoDate": "2026-11-27",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "BBA (HONOURS)",
-      "semester": 7,
-      "code": "BBDS3107",
-      "name": "Business Metrics and Analytics",
-      "date": "01-12-2026",
-      "isoDate": "2026-12-01",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "BBA (HONOURS)",
-      "semester": 7,
-      "code": "BBHM4102",
-      "name": "Retail Marketing",
-      "date": "01-12-2026",
-      "isoDate": "2026-12-01",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "BBA (HONOURS)",
-      "semester": 7,
       "code": "BBHF4104",
       "name": "Behavioural Finance",
-      "date": "02-12-2026",
-      "isoDate": "2026-12-02",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
+      "date": "26-11-2026",
+      "isoDate": "2026-11-26",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
     },
     {
       "degree": "BBA (HONOURS)",
       "semester": 7,
       "code": "BBHF4101",
       "name": "Good and Service Tax (GST)",
-      "date": "03-12-2026",
-      "isoDate": "2026-12-03",
+      "date": "30-11-2026",
+      "isoDate": "2026-11-30",
       "shift": "Shift 1",
       "time": "10:00 AM - 01:00 PM"
     },
@@ -3884,10 +3854,40 @@
       "semester": 7,
       "code": "BBHM4105",
       "name": "Marketing Analytics",
-      "date": "04-12-2026",
-      "isoDate": "2026-12-04",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
+      "date": "01-12-2026",
+      "isoDate": "2026-12-01",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "BBA (HONOURS)",
+      "semester": 7,
+      "code": "BBHC4102",
+      "name": "International Business",
+      "date": "03-12-2026",
+      "isoDate": "2026-12-03",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "BBA (HONOURS)",
+      "semester": 7,
+      "code": "BBHM4102",
+      "name": "Retail Marketing",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "BBA (HONOURS)",
+      "semester": 7,
+      "code": "BBDS3107",
+      "name": "Business Metrics and Analytics",
+      "date": "09-12-2026",
+      "isoDate": "2026-12-09",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
     },
     {
       "degree": "Integrated BBA-MBA IEV",
@@ -3942,16 +3942,6 @@
     {
       "degree": "Integrated BBA-MBA IEV",
       "semester": 5,
-      "code": "BBIC503",
-      "name": "Social Media and the Digital Economy for Entrepreneurs",
-      "date": "28-11-2026",
-      "isoDate": "2026-11-28",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "Integrated BBA-MBA IEV",
-      "semester": 5,
       "code": "BBIC504",
       "name": "IPRs for Entrepreneurs",
       "date": "30-11-2026",
@@ -3964,8 +3954,18 @@
       "semester": 5,
       "code": "BBIC507",
       "name": "Buying and Selling of Business - I",
-      "date": "01-12-2026",
-      "isoDate": "2026-12-01",
+      "date": "02-12-2026",
+      "isoDate": "2026-12-02",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "Integrated BBA-MBA IEV",
+      "semester": 5,
+      "code": "BBIC503",
+      "name": "Social Media and the Digital Economy for Entrepreneurs",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
       "shift": "Shift 1",
       "time": "10:00 AM - 01:00 PM"
     },
@@ -4122,20 +4122,20 @@
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
-      "code": "QTMTC101",
-      "name": "Mathematical Methods for Quantum Technologies",
-      "date": "23-11-2026",
-      "isoDate": "2026-11-23",
+      "code": "EEPEC102",
+      "name": "Advanced Power Electronics",
+      "date": "25-11-2026",
+      "isoDate": "2026-11-25",
       "shift": "Shift 2",
       "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
-      "code": "EEPEC101",
-      "name": "Sustainable Energy Technologies",
-      "date": "23-11-2026",
-      "isoDate": "2026-11-23",
+      "code": "EVECC102",
+      "name": "Embedded System Design",
+      "date": "25-11-2026",
+      "isoDate": "2026-11-25",
       "shift": "Shift 2",
       "time": "02:00 PM - 05:00 PM"
     },
@@ -4144,38 +4144,8 @@
       "semester": 1,
       "code": "CYCSC101",
       "name": "System and Network Security",
-      "date": "23-11-2026",
-      "isoDate": "2026-11-23",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
-      "code": "ECEVC01",
-      "name": "VLSI Design",
-      "date": "23-11-2026",
-      "isoDate": "2026-11-23",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
-      "code": "EVECC101",
-      "name": "VLSI Design",
-      "date": "23-11-2026",
-      "isoDate": "2026-11-23",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
-      "code": "EEPEC102",
-      "name": "Advanced Power Electronics",
-      "date": "26-11-2026",
-      "isoDate": "2026-11-26",
+      "date": "25-11-2026",
+      "isoDate": "2026-11-25",
       "shift": "Shift 2",
       "time": "02:00 PM - 05:00 PM"
     },
@@ -4212,16 +4182,6 @@
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
-      "code": "EVECC102",
-      "name": "Embedded System Design",
-      "date": "26-11-2026",
-      "isoDate": "2026-11-26",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
       "code": "QTPHC102",
       "name": "Quantum Mechanics",
       "date": "26-11-2026",
@@ -4244,30 +4204,30 @@
       "semester": 1,
       "code": "ADCSC101",
       "name": "Advanced Data Structures and Algorithms",
-      "date": "30-11-2026",
-      "isoDate": "2026-11-30",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "date": "27-11-2026",
+      "isoDate": "2026-11-27",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
       "code": "CSCSC101",
       "name": "Advanced Data Structures and Algorithms",
-      "date": "30-11-2026",
-      "isoDate": "2026-11-30",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "date": "27-11-2026",
+      "isoDate": "2026-11-27",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
       "code": "MTITC101",
       "name": "Advanced Data Structures and Algorithms",
-      "date": "30-11-2026",
-      "isoDate": "2026-11-30",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "date": "27-11-2026",
+      "isoDate": "2026-11-27",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "M.Tech (FULL TIME)",
@@ -4282,8 +4242,48 @@
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
+      "code": "ADCSC102",
+      "name": "AI and Machine Learning",
+      "date": "30-11-2026",
+      "isoDate": "2026-11-30",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
+      "code": "CSCSE101",
+      "name": "AI and Machine Learning",
+      "date": "30-11-2026",
+      "isoDate": "2026-11-30",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
+      "code": "MTITC102",
+      "name": "AI and Machine Learning",
+      "date": "30-11-2026",
+      "isoDate": "2026-11-30",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
       "code": "BTBIC103",
       "name": "Artificial Intelligence in life sciences",
+      "date": "30-11-2026",
+      "isoDate": "2026-11-30",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
+      "code": "CYITC103",
+      "name": "Cyber Laws",
       "date": "30-11-2026",
       "isoDate": "2026-11-30",
       "shift": "Shift 2",
@@ -4312,48 +4312,8 @@
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
-      "code": "CSCSC103",
-      "name": "Distributed Systems",
-      "date": "30-11-2026",
-      "isoDate": "2026-11-30",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
-      "code": "ADBSE104",
-      "name": "Foundation of Healthcare",
-      "date": "30-11-2026",
-      "isoDate": "2026-11-30",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
       "code": "VLEPC103",
       "name": "High-Speed Semiconductor Devices",
-      "date": "30-11-2026",
-      "isoDate": "2026-11-30",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
-      "code": "CYITC102",
-      "name": "Information Security",
-      "date": "30-11-2026",
-      "isoDate": "2026-11-30",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
-      "code": "MTITC103",
-      "name": "Information Security",
       "date": "30-11-2026",
       "isoDate": "2026-11-30",
       "shift": "Shift 2",
@@ -4392,46 +4352,6 @@
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
-      "code": "CYITC103",
-      "name": "Cyber Laws",
-      "date": "01-12-2026",
-      "isoDate": "2026-12-01",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
-      "code": "ADCSC102",
-      "name": "AI and Machine Learning",
-      "date": "02-12-2026",
-      "isoDate": "2026-12-02",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
-      "code": "CSCSE101",
-      "name": "AI and Machine Learning",
-      "date": "02-12-2026",
-      "isoDate": "2026-12-02",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
-      "code": "MTITC102",
-      "name": "AI and Machine Learning",
-      "date": "02-12-2026",
-      "isoDate": "2026-12-02",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
       "code": "AICPE103",
       "name": "Cyber Security",
       "date": "02-12-2026",
@@ -4444,16 +4364,6 @@
       "semester": 1,
       "code": "BTBIE102",
       "name": "Data Structures",
-      "date": "02-12-2026",
-      "isoDate": "2026-12-02",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "M.Tech (FULL TIME)",
-      "semester": 1,
-      "code": "ADCSE101",
-      "name": "Ethics, Privacy & Regulations in AI & Healthcare",
       "date": "02-12-2026",
       "isoDate": "2026-12-02",
       "shift": "Shift 2",
@@ -4512,8 +4422,8 @@
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
-      "code": "CSCSC102",
-      "name": "Advanced Computer Networks",
+      "code": "CSCSC103",
+      "name": "Distributed Systems",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
       "shift": "Shift 2",
@@ -4522,8 +4432,8 @@
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
-      "code": "CYCSE101",
-      "name": "Advanced Computer Networks",
+      "code": "ADBSE104",
+      "name": "Foundation of Healthcare",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
       "shift": "Shift 2",
@@ -4532,8 +4442,18 @@
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
-      "code": "MTITE101",
-      "name": "Advanced Computer Networks",
+      "code": "CYITC102",
+      "name": "Information Security",
+      "date": "03-12-2026",
+      "isoDate": "2026-12-03",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
+      "code": "MTITC103",
+      "name": "Information Security",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
       "shift": "Shift 2",
@@ -4612,6 +4532,36 @@
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
+      "code": "CSCSC102",
+      "name": "Advanced Computer Networks",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
+      "code": "CYCSE101",
+      "name": "Advanced Computer Networks",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
+      "code": "MTITE101",
+      "name": "Advanced Computer Networks",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
       "code": "ADCSC103",
       "name": "Big Data Analytics",
       "date": "07-12-2026",
@@ -4622,32 +4572,82 @@
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
+      "code": "QTMTC101",
+      "name": "Mathematical Methods for Quantum Technologies",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
+      "code": "EEPEC101",
+      "name": "Sustainable Energy Technologies",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
+      "code": "ECEVC01",
+      "name": "VLSI Design",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
+      "code": "EVECC101",
+      "name": "VLSI Design",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
       "code": "CSCSE104",
       "name": "Blockchain and Applications",
-      "date": "08-12-2026",
-      "isoDate": "2026-12-08",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "date": "09-12-2026",
+      "isoDate": "2026-12-09",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
       "code": "CYCSE105",
       "name": "Blockchain and Applications",
-      "date": "08-12-2026",
-      "isoDate": "2026-12-08",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "date": "09-12-2026",
+      "isoDate": "2026-12-09",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "M.Tech (FULL TIME)",
       "semester": 1,
       "code": "MTITE104",
       "name": "Blockchain and Applications",
-      "date": "08-12-2026",
-      "isoDate": "2026-12-08",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "date": "09-12-2026",
+      "isoDate": "2026-12-09",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "M.Tech (FULL TIME)",
+      "semester": 1,
+      "code": "ADCSE101",
+      "name": "Ethics, Privacy & Regulations in AI & Healthcare",
+      "date": "09-12-2026",
+      "isoDate": "2026-12-09",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "M.Tech (FULL TIME)",
@@ -4842,16 +4842,6 @@
     {
       "degree": "MASTER OF ARTS",
       "semester": 3,
-      "code": "HSHEC12",
-      "name": "Linguistics II",
-      "date": "03-12-2026",
-      "isoDate": "2026-12-03",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "MASTER OF ARTS",
-      "semester": 3,
       "code": "HSHEE02",
       "name": "20th Centuary Dystopian Fiction I",
       "date": "03-12-2026",
@@ -4886,6 +4876,16 @@
       "name": "Psychological Assessment And Profiling",
       "date": "07-12-2026",
       "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "MASTER OF ARTS",
+      "semester": 3,
+      "code": "HSHEC12",
+      "name": "Linguistics II",
+      "date": "09-12-2026",
+      "isoDate": "2026-12-09",
       "shift": "Shift 2",
       "time": "02:00 PM - 05:00 PM"
     },
@@ -5236,8 +5236,8 @@
       "name": "Business Statistics and Operations Research",
       "date": "23-11-2026",
       "isoDate": "2026-11-23",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
     },
     {
       "degree": "MBA",
@@ -5256,8 +5256,8 @@
       "name": "Organisational Behaviour",
       "date": "26-11-2026",
       "isoDate": "2026-11-26",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
     },
     {
       "degree": "MBA",
@@ -5276,8 +5276,8 @@
       "name": "Managerial Economics",
       "date": "30-11-2026",
       "isoDate": "2026-11-30",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
     },
     {
       "degree": "MBA",
@@ -5286,8 +5286,8 @@
       "name": "Business Analytics for Decision Making",
       "date": "03-12-2026",
       "isoDate": "2026-12-03",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
     },
     {
       "degree": "MBA",
@@ -5302,20 +5302,20 @@
     {
       "degree": "MBA",
       "semester": 1,
-      "code": "PBC1108",
-      "name": "Legal and Business Environment",
-      "date": "07-12-2026",
-      "isoDate": "2026-12-07",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "MBA",
-      "semester": 1,
       "code": "PBC1109",
       "name": "Computer Applications for Business",
       "date": "08-12-2026",
       "isoDate": "2026-12-08",
+      "shift": "Shift 1",
+      "time": "10:00 AM - 01:00 PM"
+    },
+    {
+      "degree": "MBA",
+      "semester": 1,
+      "code": "PBC1108",
+      "name": "Legal and Business Environment",
+      "date": "09-12-2026",
+      "isoDate": "2026-12-09",
       "shift": "Shift 1",
       "time": "10:00 AM - 01:00 PM"
     },
@@ -5332,12 +5332,32 @@
     {
       "degree": "MBA",
       "semester": 3,
-      "code": "PBF2105",
-      "name": "Financial Derivatives",
+      "code": "PBB2101",
+      "name": "AI and ML for Business",
+      "date": "26-11-2026",
+      "isoDate": "2026-11-26",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "MBA",
+      "semester": 3,
+      "code": "PBO2101",
+      "name": "Supply Chain Analytics",
+      "date": "26-11-2026",
+      "isoDate": "2026-11-26",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "MBA",
+      "semester": 3,
+      "code": "PBM2105",
+      "name": "Digital marketing",
       "date": "27-11-2026",
       "isoDate": "2026-11-27",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "MBA",
@@ -5354,30 +5374,10 @@
       "semester": 3,
       "code": "PBC2102",
       "name": "Project Management",
-      "date": "27-11-2026",
-      "isoDate": "2026-11-27",
-      "shift": "Shift 2",
-      "time": "02:00 PM - 05:00 PM"
-    },
-    {
-      "degree": "MBA",
-      "semester": 3,
-      "code": "PBM2105",
-      "name": "Digital marketing",
       "date": "30-11-2026",
       "isoDate": "2026-11-30",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "MBA",
-      "semester": 3,
-      "code": "PBC2103",
-      "name": "AI Applications in Business",
-      "date": "01-12-2026",
-      "isoDate": "2026-12-01",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "MBA",
@@ -5392,70 +5392,30 @@
     {
       "degree": "MBA",
       "semester": 3,
-      "code": "PBO2101",
-      "name": "Supply Chain Analytics",
-      "date": "02-12-2026",
-      "isoDate": "2026-12-02",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "MBA",
-      "semester": 3,
       "code": "PBF2101",
       "name": "Financial Analytics",
-      "date": "03-12-2026",
-      "isoDate": "2026-12-03",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "MBA",
-      "semester": 3,
-      "code": "PBH2104",
-      "name": "HR Analytics",
-      "date": "03-12-2026",
-      "isoDate": "2026-12-03",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "MBA",
-      "semester": 3,
-      "code": "PBH2105",
-      "name": "HR Audit & HR Information Systems",
-      "date": "03-12-2026",
-      "isoDate": "2026-12-03",
+      "date": "02-12-2026",
+      "isoDate": "2026-12-02",
       "shift": "Shift 2",
       "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "MBA",
       "semester": 3,
-      "code": "PBM2104",
-      "name": "Marketing Analytics",
-      "date": "04-12-2026",
-      "isoDate": "2026-12-04",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
-    },
-    {
-      "degree": "MBA",
-      "semester": 3,
-      "code": "PBB2101",
-      "name": "AI and ML for Business",
-      "date": "07-12-2026",
-      "isoDate": "2026-12-07",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "code": "PBH2105",
+      "name": "HR Audit & HR Information Systems",
+      "date": "02-12-2026",
+      "isoDate": "2026-12-02",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "MBA",
       "semester": 3,
       "code": "PBO2105",
       "name": "Global Logistics & Supply Chain Management",
-      "date": "07-12-2026",
-      "isoDate": "2026-12-07",
+      "date": "03-12-2026",
+      "isoDate": "2026-12-03",
       "shift": "Shift 2",
       "time": "02:00 PM - 05:00 PM"
     },
@@ -5464,10 +5424,50 @@
       "semester": 3,
       "code": "PBB2105",
       "name": "Predictive Analytics for Business Forecasting",
+      "date": "03-12-2026",
+      "isoDate": "2026-12-03",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "MBA",
+      "semester": 3,
+      "code": "PBF2105",
+      "name": "Financial Derivatives",
+      "date": "04-12-2026",
+      "isoDate": "2026-12-04",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "MBA",
+      "semester": 3,
+      "code": "PBH2104",
+      "name": "HR Analytics",
+      "date": "04-12-2026",
+      "isoDate": "2026-12-04",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "MBA",
+      "semester": 3,
+      "code": "PBM2104",
+      "name": "Marketing Analytics",
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
+    },
+    {
+      "degree": "MBA",
+      "semester": 3,
+      "code": "PBC2103",
+      "name": "AI Applications in Business",
       "date": "08-12-2026",
       "isoDate": "2026-12-08",
-      "shift": "Shift 1",
-      "time": "10:00 AM - 01:00 PM"
+      "shift": "Shift 2",
+      "time": "02:00 PM - 05:00 PM"
     },
     {
       "degree": "Ph.D",
@@ -5615,11 +5615,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "FCCS002": [
+    "FCCS0102": [
       {
         "degree": "B.Tech.",
         "semester": 1,
-        "code": "FCCS002",
+        "code": "FCCS0102",
         "name": "Computer Programming",
         "date": "26-11-2026",
         "isoDate": "2026-11-26",
@@ -5627,11 +5627,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "FCCS0102": [
+    "FCCS002": [
       {
         "degree": "B.Tech.",
         "semester": 1,
-        "code": "FCCS0102",
+        "code": "FCCS002",
         "name": "Computer Programming",
         "date": "26-11-2026",
         "isoDate": "2026-11-26",
@@ -5951,6 +5951,18 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
+    "COCSC301": [
+      {
+        "degree": "B.Tech.",
+        "semester": 3,
+        "code": "COCSC301",
+        "name": "Operating Systems",
+        "date": "25-11-2026",
+        "isoDate": "2026-11-25",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
     "CACSC301": [
       {
         "degree": "B.Tech.",
@@ -5975,30 +5987,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "COCSC301": [
-      {
-        "degree": "B.Tech.",
-        "semester": 3,
-        "code": "COCSC301",
-        "name": "Operating Systems",
-        "date": "25-11-2026",
-        "isoDate": "2026-11-25",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "INMTC301": [
-      {
-        "degree": "B.Tech.",
-        "semester": 3,
-        "code": "INMTC301",
-        "name": "Optimization Principles and Techniques",
-        "date": "25-11-2026",
-        "isoDate": "2026-11-25",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
     "ITMTC04": [
       {
         "degree": "B.Tech.",
@@ -6016,6 +6004,18 @@
         "degree": "B.Tech.",
         "semester": 3,
         "code": "ITMTC301",
+        "name": "Optimization Principles and Techniques",
+        "date": "25-11-2026",
+        "isoDate": "2026-11-25",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "INMTC301": [
+      {
+        "degree": "B.Tech.",
+        "semester": 3,
+        "code": "INMTC301",
         "name": "Optimization Principles and Techniques",
         "date": "25-11-2026",
         "isoDate": "2026-11-25",
@@ -6119,18 +6119,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "CMCSC302": [
-      {
-        "degree": "B.Tech.",
-        "semester": 3,
-        "code": "CMCSC302",
-        "name": "Database Management System",
-        "date": "27-11-2026",
-        "isoDate": "2026-11-27",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
     "COCSC302": [
       {
         "degree": "B.Tech.",
@@ -6143,11 +6131,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "INITC302": [
+    "CMCSC302": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "INITC302",
+        "code": "CMCSC302",
         "name": "Database Management System",
         "date": "27-11-2026",
         "isoDate": "2026-11-27",
@@ -6179,6 +6167,18 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
+    "INITC302": [
+      {
+        "degree": "B.Tech.",
+        "semester": 3,
+        "code": "INITC302",
+        "name": "Database Management System",
+        "date": "27-11-2026",
+        "isoDate": "2026-11-27",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
     "CACSC302": [
       {
         "degree": "B.Tech.",
@@ -6191,11 +6191,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "CBCPC302": [
+    "CDCSC302": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "CBCPC302",
+        "code": "CDCSC302",
         "name": "Database Management Systems",
         "date": "27-11-2026",
         "isoDate": "2026-11-27",
@@ -6203,11 +6203,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "CDCSC302": [
+    "CBCPC302": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "CDCSC302",
+        "code": "CBCPC302",
         "name": "Database Management Systems",
         "date": "27-11-2026",
         "isoDate": "2026-11-27",
@@ -6263,18 +6263,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "EAEPC302": [
-      {
-        "degree": "B.Tech.",
-        "semester": 3,
-        "code": "EAEPC302",
-        "name": "Signals and Systems",
-        "date": "27-11-2026",
-        "isoDate": "2026-11-27",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
     "ECECC302": [
       {
         "degree": "B.Tech.",
@@ -6304,6 +6292,18 @@
         "degree": "B.Tech.",
         "semester": 3,
         "code": "VTECC302",
+        "name": "Signals and Systems",
+        "date": "27-11-2026",
+        "isoDate": "2026-11-27",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "EAEPC302": [
+      {
+        "degree": "B.Tech.",
+        "semester": 3,
+        "code": "EAEPC302",
         "name": "Signals and Systems",
         "date": "27-11-2026",
         "isoDate": "2026-11-27",
@@ -6347,18 +6347,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "INITC303": [
-      {
-        "degree": "B.Tech.",
-        "semester": 3,
-        "code": "INITC303",
-        "name": "Computer System Organization",
-        "date": "01-12-2026",
-        "isoDate": "2026-12-01",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
     "ITITC303": [
       {
         "degree": "B.Tech.",
@@ -6371,11 +6359,23 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "CACSC303": [
+    "INITC303": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "CACSC303",
+        "code": "INITC303",
+        "name": "Computer System Organization",
+        "date": "01-12-2026",
+        "isoDate": "2026-12-01",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "COCSC303": [
+      {
+        "degree": "B.Tech.",
+        "semester": 3,
+        "code": "COCSC303",
         "name": "Design and Analysis of Algorithms",
         "date": "01-12-2026",
         "isoDate": "2026-12-01",
@@ -6383,11 +6383,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "CBCPC303": [
+    "CACSC303": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "CBCPC303",
+        "code": "CACSC303",
         "name": "Design and Analysis of Algorithms",
         "date": "01-12-2026",
         "isoDate": "2026-12-01",
@@ -6407,11 +6407,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "CICPC303": [
+    "CBCPC303": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "CICPC303",
+        "code": "CBCPC303",
         "name": "Design and Analysis of Algorithms",
         "date": "01-12-2026",
         "isoDate": "2026-12-01",
@@ -6419,11 +6419,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "COCSC303": [
+    "CICPC303": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "COCSC303",
+        "code": "CICPC303",
         "name": "Design and Analysis of Algorithms",
         "date": "01-12-2026",
         "isoDate": "2026-12-01",
@@ -6479,18 +6479,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "EAEPC303": [
-      {
-        "degree": "B.Tech.",
-        "semester": 3,
-        "code": "EAEPC303",
-        "name": "Probability Theory and Random Process",
-        "date": "01-12-2026",
-        "isoDate": "2026-12-01",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
     "ECECC303": [
       {
         "degree": "B.Tech.",
@@ -6508,6 +6496,18 @@
         "degree": "B.Tech.",
         "semester": 3,
         "code": "VTECC303",
+        "name": "Probability Theory and Random Process",
+        "date": "01-12-2026",
+        "isoDate": "2026-12-01",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "EAEPC303": [
+      {
+        "degree": "B.Tech.",
+        "semester": 3,
+        "code": "EAEPC303",
         "name": "Probability Theory and Random Process",
         "date": "01-12-2026",
         "isoDate": "2026-12-01",
@@ -6575,11 +6575,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "INITC304": [
+    "ITITC304": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "INITC304",
+        "code": "ITITC304",
         "name": "Advance Programming",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
@@ -6587,11 +6587,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "ITITC304": [
+    "INITC304": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "ITITC304",
+        "code": "INITC304",
         "name": "Advance Programming",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
@@ -6635,6 +6635,18 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
+    "COCSC304": [
+      {
+        "degree": "B.Tech.",
+        "semester": 3,
+        "code": "COCSC304",
+        "name": "Computer Architecture & Organization",
+        "date": "03-12-2026",
+        "isoDate": "2026-12-03",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
     "CACSC304": [
       {
         "degree": "B.Tech.",
@@ -6652,18 +6664,6 @@
         "degree": "B.Tech.",
         "semester": 3,
         "code": "CDCSC304",
-        "name": "Computer Architecture & Organization",
-        "date": "03-12-2026",
-        "isoDate": "2026-12-03",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "COCSC304": [
-      {
-        "degree": "B.Tech.",
-        "semester": 3,
-        "code": "COCSC304",
         "name": "Computer Architecture & Organization",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
@@ -6791,11 +6791,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "EAEPC304": [
+    "ECECC304": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "EAEPC304",
+        "code": "ECECC304",
         "name": "Microelectronics Circuits and Applications",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
@@ -6803,11 +6803,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "ECECC304": [
+    "EAEPC304": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "ECECC304",
+        "code": "EAEPC304",
         "name": "Microelectronics Circuits and Applications",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
@@ -6851,42 +6851,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "EEEEC07": [
-      {
-        "degree": "B.Tech.",
-        "semester": 3,
-        "code": "EEEEC07",
-        "name": "Electrical Machine I",
-        "date": "04-12-2026",
-        "isoDate": "2026-12-04",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "EEEEC304": [
-      {
-        "degree": "B.Tech.",
-        "semester": 3,
-        "code": "EEEEC304",
-        "name": "Electrical Machines-I",
-        "date": "04-12-2026",
-        "isoDate": "2026-12-04",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "CECWC304": [
-      {
-        "degree": "B.Tech.",
-        "semester": 3,
-        "code": "CECWC304",
-        "name": "Structural Analysis",
-        "date": "04-12-2026",
-        "isoDate": "2026-12-04",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
     "BTBTC302": [
       {
         "degree": "B.Tech.",
@@ -6899,11 +6863,11 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "EAEPC305": [
+    "EEECC08": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "EAEPC305",
+        "code": "EEECC08",
         "name": "Digital Circuits and Systems",
         "date": "07-12-2026",
         "isoDate": "2026-12-07",
@@ -6923,11 +6887,23 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "EEECC08": [
+    "VTECC305": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "EEECC08",
+        "code": "VTECC305",
+        "name": "Digital Circuits and Systems",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "EAEPC305": [
+      {
+        "degree": "B.Tech.",
+        "semester": 3,
+        "code": "EAEPC305",
         "name": "Digital Circuits and Systems",
         "date": "07-12-2026",
         "isoDate": "2026-12-07",
@@ -6947,12 +6923,24 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "VTECC305": [
+    "EEEEC07": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "VTECC305",
-        "name": "Digital Circuits and Systems",
+        "code": "EEEEC07",
+        "name": "Electrical Machine I",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "EEEEC304": [
+      {
+        "degree": "B.Tech.",
+        "semester": 3,
+        "code": "EEEEC304",
+        "name": "Electrical Machines-I",
         "date": "07-12-2026",
         "isoDate": "2026-12-07",
         "shift": "Shift 2",
@@ -7031,6 +7019,18 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
+    "COMTC305": [
+      {
+        "degree": "B.Tech.",
+        "semester": 3,
+        "code": "COMTC305",
+        "name": "Probability & Statistics",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
     "CAMTC305": [
       {
         "degree": "B.Tech.",
@@ -7067,12 +7067,12 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "COMTC305": [
+    "ITECC305": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "COMTC305",
-        "name": "Probability & Statistics",
+        "code": "ITECC305",
+        "name": "Probability and Stochastic Processes",
         "date": "07-12-2026",
         "isoDate": "2026-12-07",
         "shift": "Shift 2",
@@ -7091,12 +7091,12 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "ITECC305": [
+    "CECWC304": [
       {
         "degree": "B.Tech.",
         "semester": 3,
-        "code": "ITECC305",
-        "name": "Probability and Stochastic Processes",
+        "code": "CECWC304",
+        "name": "Structural Analysis",
         "date": "07-12-2026",
         "isoDate": "2026-12-07",
         "shift": "Shift 2",
@@ -7151,6 +7151,18 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
+    "COCSC501": [
+      {
+        "degree": "B.Tech.",
+        "semester": 5,
+        "code": "COCSC501",
+        "name": "Computer Networks",
+        "date": "23-11-2026",
+        "isoDate": "2026-11-23",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
     "CACSC501": [
       {
         "degree": "B.Tech.",
@@ -7180,18 +7192,6 @@
         "degree": "B.Tech.",
         "semester": 5,
         "code": "CMCSC501",
-        "name": "Computer Networks",
-        "date": "23-11-2026",
-        "isoDate": "2026-11-23",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "COCSC501": [
-      {
-        "degree": "B.Tech.",
-        "semester": 5,
-        "code": "COCSC501",
         "name": "Computer Networks",
         "date": "23-11-2026",
         "isoDate": "2026-11-23",
@@ -7343,11 +7343,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "INITC501": [
+    "ITITC501": [
       {
         "degree": "B.Tech.",
         "semester": 5,
-        "code": "INITC501",
+        "code": "ITITC501",
         "name": "Theory of Computation",
         "date": "23-11-2026",
         "isoDate": "2026-11-23",
@@ -7355,11 +7355,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "ITITC501": [
+    "INITC501": [
       {
         "degree": "B.Tech.",
         "semester": 5,
-        "code": "ITITC501",
+        "code": "INITC501",
         "name": "Theory of Computation",
         "date": "23-11-2026",
         "isoDate": "2026-11-23",
@@ -7499,11 +7499,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "INITC502": [
+    "ITITC502": [
       {
         "degree": "B.Tech.",
         "semester": 5,
-        "code": "INITC502",
+        "code": "ITITC502",
         "name": "Number Theory and Cryptography",
         "date": "26-11-2026",
         "isoDate": "2026-11-26",
@@ -7511,11 +7511,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "ITITC502": [
+    "INITC502": [
       {
         "degree": "B.Tech.",
         "semester": 5,
-        "code": "ITITC502",
+        "code": "INITC502",
         "name": "Number Theory and Cryptography",
         "date": "26-11-2026",
         "isoDate": "2026-11-26",
@@ -7655,18 +7655,6 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "INITC503": [
-      {
-        "degree": "B.Tech.",
-        "semester": 5,
-        "code": "INITC503",
-        "name": "Artificial Intelligence",
-        "date": "30-11-2026",
-        "isoDate": "2026-11-30",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
     "ITITC16": [
       {
         "degree": "B.Tech.",
@@ -7684,6 +7672,18 @@
         "degree": "B.Tech.",
         "semester": 5,
         "code": "ITITC503",
+        "name": "Artificial Intelligence",
+        "date": "30-11-2026",
+        "isoDate": "2026-11-30",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
+    "INITC503": [
+      {
+        "degree": "B.Tech.",
+        "semester": 5,
+        "code": "INITC503",
         "name": "Artificial Intelligence",
         "date": "30-11-2026",
         "isoDate": "2026-11-30",
@@ -7835,6 +7835,18 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
+    "COCSC503": [
+      {
+        "degree": "B.Tech.",
+        "semester": 5,
+        "code": "COCSC503",
+        "name": "Soft Computing",
+        "date": "30-11-2026",
+        "isoDate": "2026-11-30",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
     "CACSC503": [
       {
         "degree": "B.Tech.",
@@ -7864,18 +7876,6 @@
         "degree": "B.Tech.",
         "semester": 5,
         "code": "CMCSC503",
-        "name": "Soft Computing",
-        "date": "30-11-2026",
-        "isoDate": "2026-11-30",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "COCSC503": [
-      {
-        "degree": "B.Tech.",
-        "semester": 5,
-        "code": "COCSC503",
         "name": "Soft Computing",
         "date": "30-11-2026",
         "isoDate": "2026-11-30",
@@ -8015,18 +8015,6 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "EAEPC504": [
-      {
-        "degree": "B.Tech.",
-        "semester": 5,
-        "code": "EAEPC504",
-        "name": "Embedded System Design",
-        "date": "02-12-2026",
-        "isoDate": "2026-12-02",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
     "ECECC17": [
       {
         "degree": "B.Tech.",
@@ -8063,6 +8051,18 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
+    "EAEPC504": [
+      {
+        "degree": "B.Tech.",
+        "semester": 5,
+        "code": "EAEPC504",
+        "name": "Embedded System Design",
+        "date": "02-12-2026",
+        "isoDate": "2026-12-02",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
     "CMMTC17": [
       {
         "degree": "B.Tech.",
@@ -8087,11 +8087,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "CDCSC504": [
+    "COCSC504": [
       {
         "degree": "B.Tech.",
         "semester": 5,
-        "code": "CDCSC504",
+        "code": "COCSC504",
         "name": "Information and Data Security",
         "date": "02-12-2026",
         "isoDate": "2026-12-02",
@@ -8099,11 +8099,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "COCSC504": [
+    "CDCSC504": [
       {
         "degree": "B.Tech.",
         "semester": 5,
-        "code": "COCSC504",
+        "code": "CDCSC504",
         "name": "Information and Data Security",
         "date": "02-12-2026",
         "isoDate": "2026-12-02",
@@ -8117,18 +8117,6 @@
         "semester": 5,
         "code": "CBCPC504",
         "name": "Machine Learning",
-        "date": "02-12-2026",
-        "isoDate": "2026-12-02",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "INITC504": [
-      {
-        "degree": "B.Tech.",
-        "semester": 5,
-        "code": "INITC504",
-        "name": "Mobile Computing",
         "date": "02-12-2026",
         "isoDate": "2026-12-02",
         "shift": "Shift 1",
@@ -8152,6 +8140,18 @@
         "degree": "B.Tech.",
         "semester": 5,
         "code": "ITITC504",
+        "name": "Mobile Computing",
+        "date": "02-12-2026",
+        "isoDate": "2026-12-02",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
+    "INITC504": [
+      {
+        "degree": "B.Tech.",
+        "semester": 5,
+        "code": "INITC504",
         "name": "Mobile Computing",
         "date": "02-12-2026",
         "isoDate": "2026-12-02",
@@ -8519,11 +8519,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "INITE503": [
+    "ITITE503": [
       {
         "degree": "B.Tech.",
         "semester": 5,
-        "code": "INITE503",
+        "code": "ITITE503",
         "name": "Cloud Computing",
         "date": "07-12-2026",
         "isoDate": "2026-12-07",
@@ -8531,11 +8531,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "ITITE503": [
+    "INITE503": [
       {
         "degree": "B.Tech.",
         "semester": 5,
-        "code": "ITITE503",
+        "code": "INITE503",
         "name": "Cloud Computing",
         "date": "07-12-2026",
         "isoDate": "2026-12-07",
@@ -8829,11 +8829,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "INITE710": [
+    "ITITE710": [
       {
         "degree": "B.Tech.",
         "semester": 7,
-        "code": "INITE710",
+        "code": "ITITE710",
         "name": "Green Computing",
         "date": "25-11-2026",
         "isoDate": "2026-11-25",
@@ -8841,11 +8841,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "ITITE710": [
+    "INITE710": [
       {
         "degree": "B.Tech.",
         "semester": 7,
-        "code": "ITITE710",
+        "code": "INITE710",
         "name": "Green Computing",
         "date": "25-11-2026",
         "isoDate": "2026-11-25",
@@ -9141,18 +9141,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "EAEPE718": [
-      {
-        "degree": "B.Tech.",
-        "semester": 7,
-        "code": "EAEPE718",
-        "name": "Business Intelligence",
-        "date": "27-11-2026",
-        "isoDate": "2026-11-27",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
     "BTBTE711": [
       {
         "degree": "B.Tech.",
@@ -9213,6 +9201,18 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
+    "COCSE741": [
+      {
+        "degree": "B.Tech.",
+        "semester": 7,
+        "code": "COCSE741",
+        "name": "Information Retrieval System",
+        "date": "01-12-2026",
+        "isoDate": "2026-12-01",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
     "CDCSE741": [
       {
         "degree": "B.Tech.",
@@ -9230,18 +9230,6 @@
         "degree": "B.Tech.",
         "semester": 7,
         "code": "CMCSE741",
-        "name": "Information Retrieval System",
-        "date": "01-12-2026",
-        "isoDate": "2026-12-01",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "COCSE741": [
-      {
-        "degree": "B.Tech.",
-        "semester": 7,
-        "code": "COCSE741",
         "name": "Information Retrieval System",
         "date": "01-12-2026",
         "isoDate": "2026-12-01",
@@ -9333,6 +9321,18 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
+    "EAEPE718": [
+      {
+        "degree": "B.Tech.",
+        "semester": 7,
+        "code": "EAEPE718",
+        "name": "Business Intelligence",
+        "date": "01-12-2026",
+        "isoDate": "2026-12-01",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
     "ICICE706": [
       {
         "degree": "B.Tech.",
@@ -9381,11 +9381,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "CDCSE740": [
+    "COCSE740": [
       {
         "degree": "B.Tech.",
         "semester": 7,
-        "code": "CDCSE740",
+        "code": "COCSE740",
         "name": "Multimedia Security and Forensics",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
@@ -9393,11 +9393,11 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "COCSE740": [
+    "CDCSE740": [
       {
         "degree": "B.Tech.",
         "semester": 7,
-        "code": "COCSE740",
+        "code": "CDCSE740",
         "name": "Multimedia Security and Forensics",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
@@ -9789,18 +9789,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "BDDNC116": [
-      {
-        "degree": "BACHELOR OF DESIGN",
-        "semester": 3,
-        "code": "BDDNC116",
-        "name": "Game Design",
-        "date": "03-12-2026",
-        "isoDate": "2026-12-03",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
     "BDDNC117": [
       {
         "degree": "BACHELOR OF DESIGN",
@@ -9809,6 +9797,18 @@
         "name": "Documentation and Presentation",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "BDDNC116": [
+      {
+        "degree": "BACHELOR OF DESIGN",
+        "semester": 3,
+        "code": "BDDNC116",
+        "name": "Game Design",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
         "shift": "Shift 2",
         "time": "02:00 PM - 05:00 PM"
       }
@@ -9993,6 +9993,18 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
+    "BBHC2104": [
+      {
+        "degree": "BBA (HONOURS)",
+        "semester": 3,
+        "code": "BBHC2104",
+        "name": "Consumer Behaviour",
+        "date": "03-12-2026",
+        "isoDate": "2026-12-03",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
     "BBHU2101": [
       {
         "degree": "BBA (HONOURS)",
@@ -10003,18 +10015,6 @@
         "isoDate": "2026-12-07",
         "shift": "Shift 2",
         "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "BBHC2104": [
-      {
-        "degree": "BBA (HONOURS)",
-        "semester": 3,
-        "code": "BBHC2104",
-        "name": "Consumer Behaviour",
-        "date": "09-12-2026",
-        "isoDate": "2026-12-09",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
       }
     ],
     "BBHS2101": [
@@ -10047,8 +10047,32 @@
         "semester": 5,
         "code": "BBDS3101",
         "name": "Introduction to Programming (Python)",
-        "date": "26-11-2026",
-        "isoDate": "2026-11-26",
+        "date": "25-11-2026",
+        "isoDate": "2026-11-25",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
+    "BBHM3103": [
+      {
+        "degree": "BBA (HONOURS)",
+        "semester": 5,
+        "code": "BBHM3103",
+        "name": "Advertisement and Brand Management",
+        "date": "27-11-2026",
+        "isoDate": "2026-11-27",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
+    "BBHF3102": [
+      {
+        "degree": "BBA (HONOURS)",
+        "semester": 5,
+        "code": "BBHF3102",
+        "name": "Fundamentals of Investing in Stock Market",
+        "date": "27-11-2026",
+        "isoDate": "2026-11-27",
         "shift": "Shift 1",
         "time": "10:00 AM - 01:00 PM"
       }
@@ -10073,30 +10097,6 @@
         "name": "Security Analysis and Portfolio Management",
         "date": "30-11-2026",
         "isoDate": "2026-11-30",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "BBHM3103": [
-      {
-        "degree": "BBA (HONOURS)",
-        "semester": 5,
-        "code": "BBHM3103",
-        "name": "Advertisement and Brand Management",
-        "date": "02-12-2026",
-        "isoDate": "2026-12-02",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "BBHF3102": [
-      {
-        "degree": "BBA (HONOURS)",
-        "semester": 5,
-        "code": "BBHF3102",
-        "name": "Fundamentals of Investing in Stock Market",
-        "date": "02-12-2026",
-        "isoDate": "2026-12-02",
         "shift": "Shift 1",
         "time": "10:00 AM - 01:00 PM"
       }
@@ -10143,8 +10143,20 @@
         "semester": 5,
         "code": "BBHS3103",
         "name": "Critical Thinking Skills",
-        "date": "08-12-2026",
-        "isoDate": "2026-12-08",
+        "date": "09-12-2026",
+        "isoDate": "2026-12-09",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
+    "BBHC4101": [
+      {
+        "degree": "BBA (HONOURS)",
+        "semester": 7,
+        "code": "BBHC4101",
+        "name": "Design Thinking and Innovation",
+        "date": "23-11-2026",
+        "isoDate": "2026-11-23",
         "shift": "Shift 1",
         "time": "10:00 AM - 01:00 PM"
       }
@@ -10155,58 +10167,10 @@
         "semester": 7,
         "code": "BBHM4101",
         "name": "Industrial Marketing",
-        "date": "23-11-2026",
-        "isoDate": "2026-11-23",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "BBHC4101": [
-      {
-        "degree": "BBA (HONOURS)",
-        "semester": 7,
-        "code": "BBHC4101",
-        "name": "Design Thinking and Innovation",
         "date": "25-11-2026",
         "isoDate": "2026-11-25",
         "shift": "Shift 1",
         "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "BBHC4102": [
-      {
-        "degree": "BBA (HONOURS)",
-        "semester": 7,
-        "code": "BBHC4102",
-        "name": "International Business",
-        "date": "27-11-2026",
-        "isoDate": "2026-11-27",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "BBDS3107": [
-      {
-        "degree": "BBA (HONOURS)",
-        "semester": 7,
-        "code": "BBDS3107",
-        "name": "Business Metrics and Analytics",
-        "date": "01-12-2026",
-        "isoDate": "2026-12-01",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "BBHM4102": [
-      {
-        "degree": "BBA (HONOURS)",
-        "semester": 7,
-        "code": "BBHM4102",
-        "name": "Retail Marketing",
-        "date": "01-12-2026",
-        "isoDate": "2026-12-01",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "BBHF4104": [
@@ -10215,10 +10179,10 @@
         "semester": 7,
         "code": "BBHF4104",
         "name": "Behavioural Finance",
-        "date": "02-12-2026",
-        "isoDate": "2026-12-02",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
+        "date": "26-11-2026",
+        "isoDate": "2026-11-26",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
       }
     ],
     "BBHF4101": [
@@ -10227,8 +10191,8 @@
         "semester": 7,
         "code": "BBHF4101",
         "name": "Good and Service Tax (GST)",
-        "date": "03-12-2026",
-        "isoDate": "2026-12-03",
+        "date": "30-11-2026",
+        "isoDate": "2026-11-30",
         "shift": "Shift 1",
         "time": "10:00 AM - 01:00 PM"
       }
@@ -10239,10 +10203,46 @@
         "semester": 7,
         "code": "BBHM4105",
         "name": "Marketing Analytics",
-        "date": "04-12-2026",
-        "isoDate": "2026-12-04",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
+        "date": "01-12-2026",
+        "isoDate": "2026-12-01",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
+    "BBHC4102": [
+      {
+        "degree": "BBA (HONOURS)",
+        "semester": 7,
+        "code": "BBHC4102",
+        "name": "International Business",
+        "date": "03-12-2026",
+        "isoDate": "2026-12-03",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
+    "BBHM4102": [
+      {
+        "degree": "BBA (HONOURS)",
+        "semester": 7,
+        "code": "BBHM4102",
+        "name": "Retail Marketing",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
+    "BBDS3107": [
+      {
+        "degree": "BBA (HONOURS)",
+        "semester": 7,
+        "code": "BBDS3107",
+        "name": "Business Metrics and Analytics",
+        "date": "09-12-2026",
+        "isoDate": "2026-12-09",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
       }
     ],
     "BBIC105": [
@@ -10305,18 +10305,6 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "BBIC503": [
-      {
-        "degree": "Integrated BBA-MBA IEV",
-        "semester": 5,
-        "code": "BBIC503",
-        "name": "Social Media and the Digital Economy for Entrepreneurs",
-        "date": "28-11-2026",
-        "isoDate": "2026-11-28",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
     "BBIC504": [
       {
         "degree": "Integrated BBA-MBA IEV",
@@ -10335,8 +10323,20 @@
         "semester": 5,
         "code": "BBIC507",
         "name": "Buying and Selling of Business - I",
-        "date": "01-12-2026",
-        "isoDate": "2026-12-01",
+        "date": "02-12-2026",
+        "isoDate": "2026-12-02",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
+    "BBIC503": [
+      {
+        "degree": "Integrated BBA-MBA IEV",
+        "semester": 5,
+        "code": "BBIC503",
+        "name": "Social Media and the Digital Economy for Entrepreneurs",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
         "shift": "Shift 1",
         "time": "10:00 AM - 01:00 PM"
       }
@@ -10521,26 +10521,26 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "QTMTC101": [
+    "EEPEC102": [
       {
         "degree": "M.Tech (FULL TIME)",
         "semester": 1,
-        "code": "QTMTC101",
-        "name": "Mathematical Methods for Quantum Technologies",
-        "date": "23-11-2026",
-        "isoDate": "2026-11-23",
+        "code": "EEPEC102",
+        "name": "Advanced Power Electronics",
+        "date": "25-11-2026",
+        "isoDate": "2026-11-25",
         "shift": "Shift 2",
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "EEPEC101": [
+    "EVECC102": [
       {
         "degree": "M.Tech (FULL TIME)",
         "semester": 1,
-        "code": "EEPEC101",
-        "name": "Sustainable Energy Technologies",
-        "date": "23-11-2026",
-        "isoDate": "2026-11-23",
+        "code": "EVECC102",
+        "name": "Embedded System Design",
+        "date": "25-11-2026",
+        "isoDate": "2026-11-25",
         "shift": "Shift 2",
         "time": "02:00 PM - 05:00 PM"
       }
@@ -10551,44 +10551,8 @@
         "semester": 1,
         "code": "CYCSC101",
         "name": "System and Network Security",
-        "date": "23-11-2026",
-        "isoDate": "2026-11-23",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "ECEVC01": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "ECEVC01",
-        "name": "VLSI Design",
-        "date": "23-11-2026",
-        "isoDate": "2026-11-23",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "EVECC101": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "EVECC101",
-        "name": "VLSI Design",
-        "date": "23-11-2026",
-        "isoDate": "2026-11-23",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "EEPEC102": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "EEPEC102",
-        "name": "Advanced Power Electronics",
-        "date": "26-11-2026",
-        "isoDate": "2026-11-26",
+        "date": "25-11-2026",
+        "isoDate": "2026-11-25",
         "shift": "Shift 2",
         "time": "02:00 PM - 05:00 PM"
       }
@@ -10629,18 +10593,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "EVECC102": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "EVECC102",
-        "name": "Embedded System Design",
-        "date": "26-11-2026",
-        "isoDate": "2026-11-26",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
     "QTPHC102": [
       {
         "degree": "M.Tech (FULL TIME)",
@@ -10671,10 +10623,10 @@
         "semester": 1,
         "code": "ADCSC101",
         "name": "Advanced Data Structures and Algorithms",
-        "date": "30-11-2026",
-        "isoDate": "2026-11-30",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
+        "date": "27-11-2026",
+        "isoDate": "2026-11-27",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "CSCSC101": [
@@ -10683,10 +10635,10 @@
         "semester": 1,
         "code": "CSCSC101",
         "name": "Advanced Data Structures and Algorithms",
-        "date": "30-11-2026",
-        "isoDate": "2026-11-30",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
+        "date": "27-11-2026",
+        "isoDate": "2026-11-27",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "MTITC101": [
@@ -10695,10 +10647,10 @@
         "semester": 1,
         "code": "MTITC101",
         "name": "Advanced Data Structures and Algorithms",
-        "date": "30-11-2026",
-        "isoDate": "2026-11-30",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
+        "date": "27-11-2026",
+        "isoDate": "2026-11-27",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "EEPEC103": [
@@ -10713,12 +10665,60 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
+    "ADCSC102": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "ADCSC102",
+        "name": "AI and Machine Learning",
+        "date": "30-11-2026",
+        "isoDate": "2026-11-30",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "CSCSE101": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "CSCSE101",
+        "name": "AI and Machine Learning",
+        "date": "30-11-2026",
+        "isoDate": "2026-11-30",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "MTITC102": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "MTITC102",
+        "name": "AI and Machine Learning",
+        "date": "30-11-2026",
+        "isoDate": "2026-11-30",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
     "BTBIC103": [
       {
         "degree": "M.Tech (FULL TIME)",
         "semester": 1,
         "code": "BTBIC103",
         "name": "Artificial Intelligence in life sciences",
+        "date": "30-11-2026",
+        "isoDate": "2026-11-30",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "CYITC103": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "CYITC103",
+        "name": "Cyber Laws",
         "date": "30-11-2026",
         "isoDate": "2026-11-30",
         "shift": "Shift 2",
@@ -10749,60 +10749,12 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "CSCSC103": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "CSCSC103",
-        "name": "Distributed Systems",
-        "date": "30-11-2026",
-        "isoDate": "2026-11-30",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "ADBSE104": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "ADBSE104",
-        "name": "Foundation of Healthcare",
-        "date": "30-11-2026",
-        "isoDate": "2026-11-30",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
     "VLEPC103": [
       {
         "degree": "M.Tech (FULL TIME)",
         "semester": 1,
         "code": "VLEPC103",
         "name": "High-Speed Semiconductor Devices",
-        "date": "30-11-2026",
-        "isoDate": "2026-11-30",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "CYITC102": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "CYITC102",
-        "name": "Information Security",
-        "date": "30-11-2026",
-        "isoDate": "2026-11-30",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "MTITC103": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "MTITC103",
-        "name": "Information Security",
         "date": "30-11-2026",
         "isoDate": "2026-11-30",
         "shift": "Shift 2",
@@ -10845,54 +10797,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "CYITC103": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "CYITC103",
-        "name": "Cyber Laws",
-        "date": "01-12-2026",
-        "isoDate": "2026-12-01",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "ADCSC102": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "ADCSC102",
-        "name": "AI and Machine Learning",
-        "date": "02-12-2026",
-        "isoDate": "2026-12-02",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "CSCSE101": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "CSCSE101",
-        "name": "AI and Machine Learning",
-        "date": "02-12-2026",
-        "isoDate": "2026-12-02",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "MTITC102": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "MTITC102",
-        "name": "AI and Machine Learning",
-        "date": "02-12-2026",
-        "isoDate": "2026-12-02",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
     "AICPE103": [
       {
         "degree": "M.Tech (FULL TIME)",
@@ -10911,18 +10815,6 @@
         "semester": 1,
         "code": "BTBIE102",
         "name": "Data Structures",
-        "date": "02-12-2026",
-        "isoDate": "2026-12-02",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "ADCSE101": [
-      {
-        "degree": "M.Tech (FULL TIME)",
-        "semester": 1,
-        "code": "ADCSE101",
-        "name": "Ethics, Privacy & Regulations in AI & Healthcare",
         "date": "02-12-2026",
         "isoDate": "2026-12-02",
         "shift": "Shift 2",
@@ -10989,36 +10881,48 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "CSCSC102": [
+    "CSCSC103": [
       {
         "degree": "M.Tech (FULL TIME)",
         "semester": 1,
-        "code": "CSCSC102",
-        "name": "Advanced Computer Networks",
+        "code": "CSCSC103",
+        "name": "Distributed Systems",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
         "shift": "Shift 2",
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "CYCSE101": [
+    "ADBSE104": [
       {
         "degree": "M.Tech (FULL TIME)",
         "semester": 1,
-        "code": "CYCSE101",
-        "name": "Advanced Computer Networks",
+        "code": "ADBSE104",
+        "name": "Foundation of Healthcare",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
         "shift": "Shift 2",
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "MTITE101": [
+    "CYITC102": [
       {
         "degree": "M.Tech (FULL TIME)",
         "semester": 1,
-        "code": "MTITE101",
-        "name": "Advanced Computer Networks",
+        "code": "CYITC102",
+        "name": "Information Security",
+        "date": "03-12-2026",
+        "isoDate": "2026-12-03",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "MTITC103": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "MTITC103",
+        "name": "Information Security",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
         "shift": "Shift 2",
@@ -11109,6 +11013,42 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
+    "CSCSC102": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "CSCSC102",
+        "name": "Advanced Computer Networks",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "CYCSE101": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "CYCSE101",
+        "name": "Advanced Computer Networks",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "MTITE101": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "MTITE101",
+        "name": "Advanced Computer Networks",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
     "ADCSC103": [
       {
         "degree": "M.Tech (FULL TIME)",
@@ -11121,16 +11061,64 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
+    "QTMTC101": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "QTMTC101",
+        "name": "Mathematical Methods for Quantum Technologies",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "EEPEC101": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "EEPEC101",
+        "name": "Sustainable Energy Technologies",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "ECEVC01": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "ECEVC01",
+        "name": "VLSI Design",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "EVECC101": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "EVECC101",
+        "name": "VLSI Design",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
     "CSCSE104": [
       {
         "degree": "M.Tech (FULL TIME)",
         "semester": 1,
         "code": "CSCSE104",
         "name": "Blockchain and Applications",
-        "date": "08-12-2026",
-        "isoDate": "2026-12-08",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
+        "date": "09-12-2026",
+        "isoDate": "2026-12-09",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "CYCSE105": [
@@ -11139,10 +11127,10 @@
         "semester": 1,
         "code": "CYCSE105",
         "name": "Blockchain and Applications",
-        "date": "08-12-2026",
-        "isoDate": "2026-12-08",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
+        "date": "09-12-2026",
+        "isoDate": "2026-12-09",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "MTITE104": [
@@ -11151,10 +11139,22 @@
         "semester": 1,
         "code": "MTITE104",
         "name": "Blockchain and Applications",
-        "date": "08-12-2026",
-        "isoDate": "2026-12-08",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
+        "date": "09-12-2026",
+        "isoDate": "2026-12-09",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "ADCSE101": [
+      {
+        "degree": "M.Tech (FULL TIME)",
+        "semester": 1,
+        "code": "ADCSE101",
+        "name": "Ethics, Privacy & Regulations in AI & Healthcare",
+        "date": "09-12-2026",
+        "isoDate": "2026-12-09",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "BTBIE13": [
@@ -11385,18 +11385,6 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "HSHEC12": [
-      {
-        "degree": "MASTER OF ARTS",
-        "semester": 3,
-        "code": "HSHEC12",
-        "name": "Linguistics II",
-        "date": "03-12-2026",
-        "isoDate": "2026-12-03",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
     "HSHEE02": [
       {
         "degree": "MASTER OF ARTS",
@@ -11441,6 +11429,18 @@
         "name": "Psychological Assessment And Profiling",
         "date": "07-12-2026",
         "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "HSHEC12": [
+      {
+        "degree": "MASTER OF ARTS",
+        "semester": 3,
+        "code": "HSHEC12",
+        "name": "Linguistics II",
+        "date": "09-12-2026",
+        "isoDate": "2026-12-09",
         "shift": "Shift 2",
         "time": "02:00 PM - 05:00 PM"
       }
@@ -11861,8 +11861,8 @@
         "name": "Business Statistics and Operations Research",
         "date": "23-11-2026",
         "isoDate": "2026-11-23",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
       }
     ],
     "PBC1101": [
@@ -11885,8 +11885,8 @@
         "name": "Organisational Behaviour",
         "date": "26-11-2026",
         "isoDate": "2026-11-26",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
       }
     ],
     "PBC1102": [
@@ -11909,8 +11909,8 @@
         "name": "Managerial Economics",
         "date": "30-11-2026",
         "isoDate": "2026-11-30",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
       }
     ],
     "PBC1106": [
@@ -11921,8 +11921,8 @@
         "name": "Business Analytics for Decision Making",
         "date": "03-12-2026",
         "isoDate": "2026-12-03",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
       }
     ],
     "PBC1107": [
@@ -11937,18 +11937,6 @@
         "time": "10:00 AM - 01:00 PM"
       }
     ],
-    "PBC1108": [
-      {
-        "degree": "MBA",
-        "semester": 1,
-        "code": "PBC1108",
-        "name": "Legal and Business Environment",
-        "date": "07-12-2026",
-        "isoDate": "2026-12-07",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
     "PBC1109": [
       {
         "degree": "MBA",
@@ -11957,6 +11945,18 @@
         "name": "Computer Applications for Business",
         "date": "08-12-2026",
         "isoDate": "2026-12-08",
+        "shift": "Shift 1",
+        "time": "10:00 AM - 01:00 PM"
+      }
+    ],
+    "PBC1108": [
+      {
+        "degree": "MBA",
+        "semester": 1,
+        "code": "PBC1108",
+        "name": "Legal and Business Environment",
+        "date": "09-12-2026",
+        "isoDate": "2026-12-09",
         "shift": "Shift 1",
         "time": "10:00 AM - 01:00 PM"
       }
@@ -11973,16 +11973,40 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "PBF2105": [
+    "PBB2101": [
       {
         "degree": "MBA",
         "semester": 3,
-        "code": "PBF2105",
-        "name": "Financial Derivatives",
+        "code": "PBB2101",
+        "name": "AI and ML for Business",
+        "date": "26-11-2026",
+        "isoDate": "2026-11-26",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "PBO2101": [
+      {
+        "degree": "MBA",
+        "semester": 3,
+        "code": "PBO2101",
+        "name": "Supply Chain Analytics",
+        "date": "26-11-2026",
+        "isoDate": "2026-11-26",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "PBM2105": [
+      {
+        "degree": "MBA",
+        "semester": 3,
+        "code": "PBM2105",
+        "name": "Digital marketing",
         "date": "27-11-2026",
         "isoDate": "2026-11-27",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "MBIC302": [
@@ -12003,34 +12027,10 @@
         "semester": 3,
         "code": "PBC2102",
         "name": "Project Management",
-        "date": "27-11-2026",
-        "isoDate": "2026-11-27",
-        "shift": "Shift 2",
-        "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "PBM2105": [
-      {
-        "degree": "MBA",
-        "semester": 3,
-        "code": "PBM2105",
-        "name": "Digital marketing",
         "date": "30-11-2026",
         "isoDate": "2026-11-30",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "PBC2103": [
-      {
-        "degree": "MBA",
-        "semester": 3,
-        "code": "PBC2103",
-        "name": "AI Applications in Business",
-        "date": "01-12-2026",
-        "isoDate": "2026-12-01",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "PBC2104": [
@@ -12045,40 +12045,16 @@
         "time": "02:00 PM - 05:00 PM"
       }
     ],
-    "PBO2101": [
-      {
-        "degree": "MBA",
-        "semester": 3,
-        "code": "PBO2101",
-        "name": "Supply Chain Analytics",
-        "date": "02-12-2026",
-        "isoDate": "2026-12-02",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
     "PBF2101": [
       {
         "degree": "MBA",
         "semester": 3,
         "code": "PBF2101",
         "name": "Financial Analytics",
-        "date": "03-12-2026",
-        "isoDate": "2026-12-03",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "PBH2104": [
-      {
-        "degree": "MBA",
-        "semester": 3,
-        "code": "PBH2104",
-        "name": "HR Analytics",
-        "date": "03-12-2026",
-        "isoDate": "2026-12-03",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
+        "date": "02-12-2026",
+        "isoDate": "2026-12-02",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "PBH2105": [
@@ -12087,34 +12063,10 @@
         "semester": 3,
         "code": "PBH2105",
         "name": "HR Audit & HR Information Systems",
-        "date": "03-12-2026",
-        "isoDate": "2026-12-03",
+        "date": "02-12-2026",
+        "isoDate": "2026-12-02",
         "shift": "Shift 2",
         "time": "02:00 PM - 05:00 PM"
-      }
-    ],
-    "PBM2104": [
-      {
-        "degree": "MBA",
-        "semester": 3,
-        "code": "PBM2104",
-        "name": "Marketing Analytics",
-        "date": "04-12-2026",
-        "isoDate": "2026-12-04",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
-      }
-    ],
-    "PBB2101": [
-      {
-        "degree": "MBA",
-        "semester": 3,
-        "code": "PBB2101",
-        "name": "AI and ML for Business",
-        "date": "07-12-2026",
-        "isoDate": "2026-12-07",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
       }
     ],
     "PBO2105": [
@@ -12123,8 +12075,8 @@
         "semester": 3,
         "code": "PBO2105",
         "name": "Global Logistics & Supply Chain Management",
-        "date": "07-12-2026",
-        "isoDate": "2026-12-07",
+        "date": "03-12-2026",
+        "isoDate": "2026-12-03",
         "shift": "Shift 2",
         "time": "02:00 PM - 05:00 PM"
       }
@@ -12135,10 +12087,58 @@
         "semester": 3,
         "code": "PBB2105",
         "name": "Predictive Analytics for Business Forecasting",
+        "date": "03-12-2026",
+        "isoDate": "2026-12-03",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "PBF2105": [
+      {
+        "degree": "MBA",
+        "semester": 3,
+        "code": "PBF2105",
+        "name": "Financial Derivatives",
+        "date": "04-12-2026",
+        "isoDate": "2026-12-04",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "PBH2104": [
+      {
+        "degree": "MBA",
+        "semester": 3,
+        "code": "PBH2104",
+        "name": "HR Analytics",
+        "date": "04-12-2026",
+        "isoDate": "2026-12-04",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "PBM2104": [
+      {
+        "degree": "MBA",
+        "semester": 3,
+        "code": "PBM2104",
+        "name": "Marketing Analytics",
+        "date": "07-12-2026",
+        "isoDate": "2026-12-07",
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
+      }
+    ],
+    "PBC2103": [
+      {
+        "degree": "MBA",
+        "semester": 3,
+        "code": "PBC2103",
+        "name": "AI Applications in Business",
         "date": "08-12-2026",
         "isoDate": "2026-12-08",
-        "shift": "Shift 1",
-        "time": "10:00 AM - 01:00 PM"
+        "shift": "Shift 2",
+        "time": "02:00 PM - 05:00 PM"
       }
     ],
     "FCMG1201": [
