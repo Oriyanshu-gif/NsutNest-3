@@ -7,6 +7,7 @@ import {
   readImsSession,
   requestIms,
   requestImsImage,
+  sanitizePrintableHtml,
   type ImsHttpSession,
   clearImsSession,
   readImsSessionFrom,
@@ -59,19 +60,9 @@ async function inlineImages(session: ImsHttpSession, html: string, pageUrl: stri
       // A missing photograph must not stop the portal printout from loading.
     }
   }
-  // Any remaining relative link should still point at IMS rather than at us.
-  if (!$('base').length) $('head').prepend(`<base href="${isafer(pageUrl)}">`);
-  return $.html();
-}
-
-/** Only allow the IMS origin in an injected <base href>. */
-function isafer(value: string) {
-  try {
-    const url = new URL(value);
-    return /(^|\.)imsnsit\.org$/i.test(url.hostname) ? url.href : IMS_BASE_URL;
-  } catch {
-    return IMS_BASE_URL;
-  }
+  // Strips scripts/handlers and pins the IMS base and a tight policy: this HTML
+  // is shown inside this site's origin, so it must not be able to run code.
+  return sanitizePrintableHtml($.html(), pageUrl);
 }
 
 export async function GET(request: NextRequest) {

@@ -24,6 +24,18 @@ import {
   type StoredAdmitCard,
 } from "../../lib/app-storage";
 
+/**
+ * Cards saved before the sheet dropped IMS's own header still carry the
+ * Year/Semester form (div2) and the Print link (div1). Hiding both is what the
+ * portal's Print button does, so an old card prints the same as a new one.
+ */
+function printable(html: string): string {
+  if (!/id=["']?div[12]["'\s>]/i.test(html)) return html;
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  for (const id of ["div1", "div2"]) doc.getElementById(id)?.remove();
+  return "<!doctype html>" + doc.documentElement.outerHTML;
+}
+
 export default function AdmitCardPage() {
   return (
     <HubShell>
@@ -214,7 +226,7 @@ function AdmitCardBody() {
           ref={frameRef}
           className="imsPrintFrame"
           title="IMS admit card"
-          srcDoc={card.html}
+          srcDoc={printable(card.html)}
           onLoad={() => {
             if (!printPending) return;
             setPrintPending(false);

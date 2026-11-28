@@ -530,15 +530,6 @@ body{
 .imsGateCard select{box-sizing: border-box; width: 100%; min-width: 0; background: #0d1015; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: #f5f7fa; font: inherit; font-size:0.8125rem; outline: none; transition: border-color .15s}
 .imsGateCard input:focus{border-color: var(--green); box-shadow: 0 0 0 1px var(--green)}
 .imsGateCard select:focus{border-color: var(--green); box-shadow: 0 0 0 1px var(--green)}
-.imsGateCard .imsRememberRow{display: flex; flex-direction: row; align-items: flex-start; gap: 10px; margin: 4px 0 12px; cursor: pointer}
-.imsGateCard .imsRememberRow input{appearance: none; flex: 0 0 16px; width: 16px; height: 16px; min-width: 16px; margin: 2px 0 0; padding: 0; border: 1px solid #364454; border-radius: 4px; background: #0d1015; cursor: pointer}
-.imsGateCard .imsRememberRow input:checked{border-color: var(--green); background: var(--green); box-shadow: inset 0 0 0 3px var(--panel)}
-.imsGateCard .imsRememberRow input:focus-visible{outline: 2px solid var(--green); outline-offset: 2px}
-.imsRememberRow span{display: flex; flex-direction: column; gap: 2px}
-.imsRememberRow b{color: #ccd6e0; font-size:0.6875rem; font-weight: 500}
-.imsRememberRow small{color: var(--muted); font-size:0.6563rem; font-weight: 400; line-height: 1.4}
-.imsRememberCredentials b{color: #ccd6e0}
-.imsRememberCredentials small{color: var(--muted)}
 .imsSavedAccount{display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 10px 0 4px; padding: 10px 12px; border: 1px solid var(--border); background: #0e1217; border-radius: 8px}
 .imsSavedAccount span{display: flex; flex-direction: column; gap: 2px; min-width: 0}
 .imsSavedAccount b{color: #edf2f7; font-size:0.8125rem; font-weight: 600}
@@ -1276,11 +1267,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .imsGateBackdrop .imsGateCard input:focus,
 .imsGateBackdrop .imsGateCard select:focus{border-color: var(--green-line); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 16%, transparent)}
 .imsGateBackdrop .imsPasswordWrap button{color: var(--muted)}
-.imsGateBackdrop .imsRememberRow{margin: 14px 0 0; gap: 10px}
-.imsGateBackdrop .imsRememberRow input{flex: 0 0 17px; width: 17px; height: 17px; min-width: 17px; padding: 0; border-radius: 5px; background: var(--bg); border: 1px solid var(--border)}
-.imsGateBackdrop .imsRememberRow input:checked{background: var(--green); border-color: var(--green); box-shadow: inset 0 0 0 3px var(--panel)}
-.imsGateBackdrop .imsRememberRow b{font-size: 0.7188rem; color: var(--text); line-height: 1.35}
-.imsGateBackdrop .imsRememberRow small{font-size: 0.6563rem; color: var(--muted)}
 
 .imsGateBackdrop .imsSavedAccount{background: var(--bg); border: 1px solid var(--border); border-radius: 12px}
 .imsGateBackdrop .imsSavedAccount b{color: var(--text)}

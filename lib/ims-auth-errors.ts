@@ -41,6 +41,11 @@ export function safeUpstreamError(
 ): SafeUpstreamError {
   const text = error instanceof Error ? error.message : '';
 
+  // A missing signing key is a deployment fault, not a portal one: say so
+  // plainly (503) instead of blaming IMS.
+  if (/IMS_SESSION_SECRET is not set/.test(text)) {
+    return { message: 'IMS sign-in is temporarily unavailable. Please try again later.', status: 503 };
+  }
   if (/timed out|timeout|aborted|AbortError/i.test(text)) {
     return { message: 'IMS did not respond in time. Check your connection and try again.', status: 504 };
   }

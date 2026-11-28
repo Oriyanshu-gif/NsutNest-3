@@ -310,15 +310,24 @@ export function clearRememberedImsId(): void {
 /**
  * The IMS password, stored only when the student explicitly opts in.
  *
- * Kept in sessionStorage, not localStorage: it still prefills the next sign-in
- * or admit-card refresh in this browser tab, but it no longer sits on disk for
- * the next person at this machine (or any script on this origin) to read. Any
- * copy an older build left in localStorage is deleted on sight.
+ * It lives in localStorage so "remember on this device" really means the device:
+ * the checkbox promises the next visit and the admit-card page need no typing,
+ * and a card cannot be generated at all without it. Remembering it only for the
+ * current tab (sessionStorage) made both of those fail after the tab closed, so
+ * a copy left there by an older build is migrated here on sight.
  */
 export function readRememberedPassword(): string | null {
   try {
-    store("local")?.removeItem(REMEMBERED_PASSWORD_KEY);
-    return store("session")?.getItem(REMEMBERED_PASSWORD_KEY) ?? null;
+    const local = store("local");
+    const current = local?.getItem(REMEMBERED_PASSWORD_KEY);
+    if (current) return current;
+    const session = store("session");
+    const carried = session?.getItem(REMEMBERED_PASSWORD_KEY);
+    if (carried) {
+      local?.setItem(REMEMBERED_PASSWORD_KEY, carried);
+      session?.removeItem(REMEMBERED_PASSWORD_KEY);
+    }
+    return carried ?? null;
   } catch {
     return null;
   }
@@ -326,8 +335,9 @@ export function readRememberedPassword(): string | null {
 
 export function writeRememberedPassword(value: string): void {
   try {
-    store("local")?.removeItem(REMEMBERED_PASSWORD_KEY);
-    store("session")?.setItem(REMEMBERED_PASSWORD_KEY, value);
+    store("local")?.setItem(REMEMBERED_PASSWORD_KEY, value);
+    // Never leave a second, tab-scoped copy behind.
+    store("session")?.removeItem(REMEMBERED_PASSWORD_KEY);
   } catch {
     // Private-mode or full storage: the student still signs in, just without prefill.
   }

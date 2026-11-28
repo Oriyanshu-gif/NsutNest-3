@@ -33,28 +33,35 @@ export type ImsHttpSession = {
 export type ImsHttpPage = { url: string; html: string };
 
 const SEALED_PREFIX = 'v1.';
-let warnedWithoutSecret = false;
+const MISSING_SECRET = 'IMS_SESSION_SECRET is not set; refusing to handle IMS session cookies.';
+let warnedMissingSecret = false;
 
 /**
  * The cookie carries the student's live IMS cookies, so it is sealed with
  * AES-256-GCM instead of being a readable, forgeable JSON blob. The key comes
- * from IMS_SESSION_SECRET; without it the cookie falls back to the old readable
- * format rather than locking every signed-in student out of a deploy.
+ * from IMS_SESSION_SECRET. Production fails closed without it: an unsigned
+ * cookie would let anyone forge a signed-in session. Local dev keeps the
+ * readable format so `next dev` works with no setup.
  */
+const isProduction = () => process.env.NODE_ENV === 'production';
+
 function sessionKey(): Buffer | null {
   const secret = process.env.IMS_SESSION_SECRET;
-  if (secret) return createHash('sha256').update(secret).digest();
-  // shortcut: no secret means no authenticated encryption; set IMS_SESSION_SECRET.
-  if (process.env.NODE_ENV === 'production' && !warnedWithoutSecret) {
-    warnedWithoutSecret = true;
-    console.warn('[ims] IMS_SESSION_SECRET is not set; the IMS session cookie is not sealed.');
-  }
-  return null;
+  return secret ? createHash('sha256').update(secret).digest() : null;
 }
 
 function seal(json: string): string | null {
   const key = sessionKey();
-  if (!key) return null;
+  if (!key) {
+    if (isProduction()) {
+      if (!warnedMissingSecret) {
+        warnedMissingSecret = true;
+        console.error('[ims] IMS_SESSION_SECRET is not set; refusing to mint IMS session cookies.');
+      }
+      throw new Error(MISSING_SECRET);
+    }
+    return null;
+  }
   const iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', key, iv);
   const body = Buffer.concat([cipher.update(json, 'utf8'), cipher.final()]);
@@ -77,13 +84,12 @@ function unseal(value: string): string | null {
 
 function decodeCookie(value: string): ImsHttpSession | null {
   try {
-    // With a key configured, only sealed tokens are trusted: a hand-written
-    // base64 blob must not be able to name its own session id or portal cookies.
-    const json = value.startsWith(SEALED_PREFIX)
-      ? unseal(value)
-      : sessionKey()
-        ? null
-        : Buffer.from(value, 'base64url').toString('utf8');
+    // Only sealed tokens are trusted whenever a key exists, and always in
+    // production: a hand-written base64 blob must not be able to name its own
+    // session id or portal cookies.
+    const sealed = value.startsWith(SEALED_PREFIX);
+    if (!sealed && (sessionKey() || isProduction())) return null;
+    const json = sealed ? unseal(value) : Buffer.from(value, 'base64url').toString('utf8');
     if (!json) return null;
     const session = JSON.parse(json) as ImsHttpSession;
     if (!session.id || !session.cookies || !session.loginUrl || !['login', 'attendance'].includes(session.stage)) return null;
@@ -334,6 +340,44 @@ export async function readImsFrames(
     }
   }
   return pages;
+}
+
+/**
+ * Makes a portal printout safe to drop into a same-origin <iframe srcDoc>.
+ *
+ * Both the admit card and the profile printout are portal HTML rendered inside
+ * this site, so a script in them would run with this site's origin and could
+ * read the remembered IMS password from storage. Neither printout needs
+ * scripting, so every executable hook is removed and the document pins its own
+ * restrictive policy as a second line of defence.
+ */
+export function sanitizePrintableHtml(html: string, pageUrl: string, baseHref = IMS_BASE_URL): string {
+  const $ = load(html);
+  $('script, noscript, object, embed, applet, iframe, frame').remove();
+  $('*').each((_, element) => {
+    const attributes = (element as { attribs?: Record<string, string> }).attribs;
+    if (!attributes) return;
+    for (const name of Object.keys(attributes)) {
+      // Inline handlers and javascript: URLs are script execution by another name.
+      if (/^on/i.test(name)) delete attributes[name];
+      else if (/^(?:href|src|action|formaction|xlink:href)$/i.test(name) && /^\s*(?:javascript|vbscript):/i.test(attributes[name])) {
+        delete attributes[name];
+      }
+    }
+  });
+  // Any remaining relative link must point at IMS rather than at this site.
+  let base = baseHref;
+  try {
+    const url = new URL(pageUrl);
+    if (/^https:$/.test(url.protocol) && /(^|\.)imsnsit\.org$/i.test(url.hostname)) base = url.href;
+  } catch {
+    // Keep the default portal base when the page URL is unusable.
+  }
+  $('base').remove();
+  $('head').prepend(
+    `<base href="${base}"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline' https://www.imsnsit.org; base-uri https://www.imsnsit.org">`,
+  );
+  return $.html();
 }
 
 export function pageText(html: string) {

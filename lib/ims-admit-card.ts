@@ -6,6 +6,7 @@ import {
   readImsFrames,
   requestIms,
   requestImsImage,
+  sanitizePrintableHtml,
   type ImsHttpPage,
   type ImsHttpSession,
 } from './ims-http';
@@ -145,8 +146,14 @@ async function inlineImages(session: ImsHttpSession, html: string, pageUrl: stri
       // A missing photograph must not stop the admit card from loading.
     }
   }
-  if (!$('base').length) $('head').prepend(`<base href="${pageUrl}">`);
-  return $.html();
+  // The page also carries IMS's Year/Semester/Exam Type form (div2) and its Print
+  // link (div1). The portal's own Print hides exactly those two, so the stored
+  // sheet keeps only the card (myreport) instead of the picker above it.
+  if ($('div#div1, div#div2').length) $('div#div1, div#div2').remove();
+  else $('form, input, select, button').remove();
+  // The card is displayed in a same-origin frame, so it goes through the same
+  // script-stripping as the profile printout.
+  return sanitizePrintableHtml($.html(), pageUrl);
 }
 
 export async function generateAdmitCard(

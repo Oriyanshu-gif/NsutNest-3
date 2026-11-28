@@ -17,6 +17,7 @@ import {
   imsCookieOptions,
   readImsSession,
   rotateImsSession,
+  sanitizePrintableHtml,
   sessionMatchesId,
   type ImsHttpSession,
 } from '../lib/ims-http';
@@ -172,5 +173,52 @@ process.env.IMS_SESSION_SECRET = 'another-secret';
 assert.equal(readImsSession(sealed), null, 'a cookie sealed with a different key is refused');
 delete process.env.IMS_SESSION_SECRET;
 assert.equal(readImsSession(encodeImsSession(baseSession()))?.id, 'session-1', 'without a key the readable format still works');
+
+// --- Portal printouts shown inside a same-origin frame ---------------------
+const dirty = `<html><head><title>Card</title></head><body onload="steal()">
+<script>fetch('/api/ims/profile').then(r=>r.text())</script>
+<a href="javascript:steal()">open</a><img src="/photo.jpg" onerror="steal()">
+</body></html>`;
+const clean = sanitizePrintableHtml(dirty, 'https://www.imsnsit.org/imsnsit/print.php?id=1');
+assert.doesNotMatch(clean, /<script/i, 'a printout cannot carry a script tag');
+assert.doesNotMatch(clean, /onload|onerror|javascript:/i, 'inline handlers and javascript: URLs are removed');
+assert.match(clean, /<base href="https:\/\/www\.imsnsit\.org\/imsnsit\/print\.php\?id=1"/, 'relative links keep pointing at IMS');
+assert.match(clean, /Content-Security-Policy/, 'the printout carries its own restrictive policy');
+assert.match(clean, /<img[^>]+src="\/photo\.jpg"/, 'the card content itself is kept');
+const offPortal = sanitizePrintableHtml('<p>x</p>', 'https://evil.example/card');
+assert.match(offPortal, /<base href="https:\/\/www\.imsnsit\.org\/imsnsit\/"/, 'a foreign page URL falls back to the IMS base');
+
+// --- Production fails closed without the signing key ---------------------
+const originalEnv = process.env.NODE_ENV;
+process.env.NODE_ENV = 'production';
+delete process.env.IMS_SESSION_SECRET;
+assert.throws(
+  () => encodeImsSession(baseSession()),
+  /IMS_SESSION_SECRET/,
+  'production refuses to mint an unsigned session cookie',
+);
+assert.equal(
+  readImsSession(Buffer.from(JSON.stringify(baseSession())).toString('base64url')),
+  null,
+  'production rejects an unsealed token even though dev accepts it',
+);
+assert.equal(
+  safeUpstreamError(new Error('IMS_SESSION_SECRET is not set; refusing to handle IMS session cookies.')).status,
+  503,
+  'a missing signing key is reported as a deployment fault, not a portal one',
+);
+assert.doesNotMatch(
+  safeUpstreamError(new Error('IMS_SESSION_SECRET is not set; refusing to handle IMS session cookies.')).message,
+  /SECRET|base64|cookie/i,
+  'the configuration detail stays on the server',
+);
+process.env.IMS_SESSION_SECRET = 'production-secret';
+const productionSealed = encodeImsSession({ ...baseSession(), id: 'production-session' });
+assert.match(productionSealed, /^v1\./, 'production seals the cookie once the key is set');
+assert.equal(readImsSession(productionSealed)?.id, 'production-session', 'the sealed production cookie round-trips');
+assert.equal(readImsSession(`${productionSealed.slice(0, -4)}AAAA`), null, 'a tampered production cookie is refused');
+delete process.env.IMS_SESSION_SECRET;
+if (originalEnv === undefined) delete process.env.NODE_ENV;
+else process.env.NODE_ENV = originalEnv;
 
 console.log('All IMS auth checks passed.');

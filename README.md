@@ -178,14 +178,13 @@ saved payload contains personal attendance, it is device- and browser-profile-lo
 sent to the server; signing out removes it from both `localStorage` and `sessionStorage`.
 Cached attendance without a student roll is treated as unidentified and requires a fresh
 sign-in before it can be shown alongside that student's published results.
-The sign-in form can remember the IMS ID on the current device using local browser storage.
-One unticked checkbox, **Remember my IMS password in this tab**, stores the password in
-`sessionStorage` (`nsutnest_ims_password`) as plain text, so the next sign-in in that tab needs
-only the CAPTCHA. It is tab-local and gone when the tab closes; the IMS ID is separate, stays in
-`localStorage` (`nsutnest_ims_roll`) and is not a credential. Ticking it saves whatever is in the
-field, later edits follow, unticking or logging out erases both, and any copy an older build left
-in `localStorage` is deleted on the next read. A shared machine still sees the password while that
-tab is open, so the browser's own password manager remains the safer option.
+The sign-in form always keeps the IMS ID and password on the current device, in `localStorage`
+(`nsutnest_ims_roll`, `nsutnest_ims_password`) as plain text. There is no remember-me toggle:
+the pair is saved as it is typed, so every later visit, every attendance refresh and the
+admit-card page ask only for the CAPTCHA. Keeping it tab-scoped instead left the admit-card page
+with nothing to generate from once the tab closed. Every field edit follows, **Use a different
+account** clears both, and logging out erases them too. A shared machine therefore sees the saved
+password until someone signs out, so the browser's own password manager remains the safer option.
 
 The temporary IMS session cookie is sealed with AES-256-GCM under `IMS_SESSION_SECRET`, so it
 reads as an opaque token rather than base64 JSON full of the student's portal cookies. Set that
@@ -220,10 +219,10 @@ flag, and the form collapses to just ID and password without any other UI change
   of forcing a new login.
 - Authentication responses are `Cache-Control: no-store`, and upstream failures are mapped to
   short, actionable messages by `lib/ims-auth-errors.ts` so portal status codes, HTML and stack
-  traces never reach the browser. Credentials, CAPTCHA text and cookies are not logged.- Passwords are not persisted by default. A failed attempt keeps the typed ID and password in
-  React state so the student only re-enters the new CAPTCHA, and logging out clears both. The
-  opt-in **Remember my IMS ID and password on this device** checkbox stores them in
-  `localStorage` in plain text (see above); without it, every refresh asks for both.
+  traces never reach the browser. Credentials, CAPTCHA text and cookies are not logged.
+- The ID and password are always saved in `localStorage` in plain text (see above), so a returning
+  student types only the CAPTCHA; **Use a different account** or logging out erases both. A
+  password IMS refuses is dropped from storage immediately, so a stale copy is never replayed.
 
 #### Print Profile
 

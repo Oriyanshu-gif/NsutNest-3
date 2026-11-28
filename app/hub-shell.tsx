@@ -137,11 +137,11 @@ export function ImsLoginGate() {
   const [sessionId, setSessionId] = useState("");
   const [captcha, setCaptcha] = useState("");
   const [roll, setRoll] = useState("");
-  /** One switch for both saved credentials, so the pair can never drift apart. */
-  const [rememberCredentials, setRememberCredentials] = useState(false);
   /**
-   * Whether both an ID and a password are stored on this device. When they are,
-   * the gate asks only for the CAPTCHA; the saved pair is submitted behind it.
+   * Whether both an ID and a password were stored on this device at mount. When
+   * they were, the gate asks only for the CAPTCHA; the saved pair is submitted
+   * behind it. Set from storage, not from typing, so the form cannot swap itself
+   * out mid-password on a first sign-in.
    */
   const [savedCredentials, setSavedCredentials] = useState(false);
   const [password, setPassword] = useState("");
@@ -183,14 +183,13 @@ export function ImsLoginGate() {
     finally { setCaptchaLoading(false); }
   }
 
-  // Saved credentials are read once on mount so the next sign-in needs only the
-  // CAPTCHA. The checkbox reflects storage, not a separate preference.
+  // Saved credentials are read once on mount so the next visit needs only the
+  // CAPTCHA. They are always kept on this device: no opt-in, no toggle.
   useEffect(() => {
     const savedId = readRememberedImsId();
     const savedPassword = readRememberedPassword();
     if (savedId) setRoll(savedId);
     if (savedPassword) setPassword(savedPassword);
-    setRememberCredentials(Boolean(savedId || savedPassword));
     setSavedCredentials(Boolean(savedId && savedPassword));
   }, []);
 
@@ -245,31 +244,24 @@ export function ImsLoginGate() {
     void newCaptcha(true);
   }, []);
 
+  /** Every keystroke is saved, so the next visit asks for the CAPTCHA alone. */
   function updateRoll(value: string) {
     setRoll(value);
-    if (!rememberCredentials) return;
     if (value.trim()) writeRememberedImsId(value.trim());
     else clearRememberedImsId();
   }
 
   function updatePassword(value: string) {
     setPassword(value);
-    if (!rememberCredentials) return;
     if (value) writeRememberedPassword(value);
     else clearRememberedPassword();
   }
 
-  /** Stores or forgets both credentials together; the checkbox is the only consent. */
-  function updateRememberCredentials(remember: boolean) {
-    if (remember) {
-      if (roll.trim()) writeRememberedImsId(roll.trim());
-      if (password) writeRememberedPassword(password);
-    } else {
-      clearRememberedImsId();
-      clearRememberedPassword();
-    }
-    setRememberCredentials(remember);
-    setSavedCredentials(remember && Boolean(roll.trim()) && Boolean(password));
+  /** "Use a different account": forget the saved pair so the next sign-in starts blank. */
+  function forgetCredentials() {
+    clearRememberedImsId();
+    clearRememberedPassword();
+    setSavedCredentials(false);
   }
 
   async function submit(e: FormEvent) {
@@ -349,7 +341,6 @@ export function ImsLoginGate() {
     clearStoredProfile();
     clearStoredTimetable();
     profileFetchAttempts.clear();
-    setRememberCredentials(false);
     setSavedCredentials(false);
     notifyAttendanceSync();
     notifyProfileSync();
@@ -420,7 +411,7 @@ export function ImsLoginGate() {
 
   /** Drops the saved ID and password so the next sign-in starts blank. */
   function useDifferentAccount() {
-    updateRememberCredentials(false);
+    forgetCredentials();
     setRoll("");
     setPassword("");
     setCaptchaText("");
@@ -528,17 +519,13 @@ export function ImsLoginGate() {
             <div className="imsSavedAccount">
               <span>
                 <b>{roll.trim()}</b>
-                <small>ID and password ready in this tab</small>
+                <small>ID and password saved on this device</small>
               </span>
               <button type="button" onClick={useDifferentAccount} disabled={loading || captchaLoading}>Use a different account</button>
             </div>
           ) : <>
             <label>Roll number<input ref={rollRef} name="username" autoComplete="username" enterKeyHint="next" value={roll} onChange={e => updateRoll(e.target.value)} required placeholder="Enter your roll number" /></label>
             <label>Password<span className="imsPasswordWrap"><input name="password" autoComplete="current-password" type={showPassword ? "text" : "password"} value={password} onChange={e => updatePassword(e.target.value)} required placeholder="Your portal password" /><button type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></span></label>
-            <label className="imsRememberRow imsRememberCredentials">
-              <input type="checkbox" checked={rememberCredentials} onChange={event => updateRememberCredentials(event.target.checked)} />
-              <span><b>Remember my IMS password in this tab</b><small>ID stays on this device; the password is forgotten when the tab closes.</small></span>
-            </label>
           </>}
           {captchaRequired && <>
             <div className="imsCaptchaHead"><label htmlFor="imsCaptchaInput">Captcha from the portal</label>

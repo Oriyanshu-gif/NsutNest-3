@@ -1,11 +1,19 @@
 /** Permanent anonymous browser-visitor counter backed by Upstash Redis REST with memory fallback. */
 import { NextResponse } from "next/server";
 import { isValidClientId } from "../../../lib/live-views";
+import { rateLimit, requestKey } from "../../../lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 const KEY = "nsut-nest:unique-visitors";
 const TOTAL_VISITS_KEY = "nsut-nest:total-visits";
 const noStore = { "cache-control": "no-store" } as const;
+
+/**
+ * The counter is unauthenticated and writes to a shared store, so anyone could
+ * otherwise inflate the total or grind Redis by replaying heartbeats. One real
+ * page view costs a couple of calls per minute at most.
+ */
+const WRITE_LIMIT = { limit: 30, windowMs: 60_000 };
 
 // Fallback in-memory visit store when Upstash Redis is not configured (e.g. local dev / preview)
 let localVisitCount = 0;
@@ -52,6 +60,14 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const limited = rateLimit(`live-views:${requestKey(request)}`, WRITE_LIMIT);
+  if (!limited.allowed) {
+    return NextResponse.json(
+      { error: "Too many visit updates." },
+      { status: 429, headers: { ...noStore, "retry-after": String(limited.retryAfterSeconds) } },
+    );
+  }
+
   let clientId: unknown;
   let registerVisit = false;
   try {
