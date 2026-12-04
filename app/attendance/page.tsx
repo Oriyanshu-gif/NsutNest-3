@@ -111,6 +111,15 @@ function AttendanceBody() {
     return () => window.removeEventListener(ATTENDANCE_SYNC_EVENT, sync);
   }, []);
 
+  // Opening the tab always pulls the newest numbers. The gate reuses the live IMS
+  // session, so it asks for the CAPTCHA only when that session has actually died.
+  useEffect(() => {
+    if (navigator.onLine === false) return;
+    // Deferred: the sign-in gate mounts its refresh listener alongside this page.
+    const timer = window.setTimeout(() => requestAttendanceRefresh(), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     const onStatus = (event: Event) => setRefreshing(Boolean((event as CustomEvent<boolean>).detail));
     window.addEventListener(ATTENDANCE_REFRESH_STATUS_EVENT, onStatus);

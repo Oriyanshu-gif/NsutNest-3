@@ -316,14 +316,22 @@ export default function HubShell({ children }: { children: ReactNode }) {
   // CAPTCHA. Touching the session in the background keeps a student who signed
   // in once signed in, without ever showing them another one.
   useEffect(() => {
+    let lastPing = 0;
     const ping = () => {
-      if (document.visibilityState === "visible") {
-        void imsFetch("/api/ims/keepalive", { method: "POST", cache: "no-store" }).catch(() => {});
-      }
+      if (document.visibilityState !== "visible") return;
+      // Coming back to the tab touches the session at once; the one-minute guard
+      // keeps rapid tab switching from turning into a burst of portal requests.
+      if (Date.now() - lastPing < 60_000) return;
+      lastPing = Date.now();
+      void imsFetch("/api/ims/keepalive", { method: "POST", cache: "no-store" }).catch(() => {});
     };
     ping();
-    const timer = window.setInterval(ping, 8 * 60 * 1000);
-    return () => window.clearInterval(timer);
+    const timer = window.setInterval(ping, 5 * 60 * 1000);
+    document.addEventListener("visibilitychange", ping);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", ping);
+    };
   }, []);
 
   function toggleSidebar() {

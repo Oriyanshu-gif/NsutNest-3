@@ -546,8 +546,8 @@ export function ImsLoginGate() {
         {error && <div className="imsGateError" role="alert">{error}</div>}
         <button className="imsGateSubmit" type="submit" disabled={loading || captchaLoading || !canConfirm || (confirmation ? !confirmation.sessionId : !sessionId || (captchaRequired && !captcha))}>
           {loading
-            ? <><Loader2 className="imsSpin" size={17}/> {confirmation ? "Loading selected attendance…" : syncing ? (printing ? "Signing in and opening the printout…" : "Signing in and updating attendance…") : "Signing in and fetching attendance…"}</>
-            : confirmation ? "Confirm & load attendance" : syncing ? (printing ? "Sign in & print profile" : "Refresh attendance") : "Sign in & fetch attendance"}
+            ? <><Loader2 className="imsSpin" size={17}/> {confirmation ? "Loading selected attendance…" : syncing ? (printing ? "Signing in and opening the printout…" : "Signing in and updating attendance…") : "Signing in…"}</>
+            : confirmation ? "Confirm & load attendance" : syncing ? (printing ? "Sign in & print profile" : "Refresh attendance") : "Sign in"}
         </button>
         {syncing && !confirmation && <button className="imsGateCancel" type="button" onClick={cancelResync}>Cancel refresh</button>}
         {!confirmation && <p className="imsGateFoot"><ShieldCheck size={13} aria-hidden="true" /> You type the CAPTCHA yourself — your password goes only to NSUT IMS.</p>}
