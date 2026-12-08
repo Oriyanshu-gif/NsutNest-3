@@ -71,13 +71,47 @@ export function readControls(pages: ImsHttpPage[]): AttendanceControls | null {
 export async function loadAttendancePages(session: ImsHttpSession, maxPages = 12) {
   if (!session.navigationUrls?.length) throw new Error('The IMS attendance session is missing. Refresh the CAPTCHA and try again.');
   const pages: ImsHttpPage[] = [];
+  const add = (page: ImsHttpPage) => {
+    if (!pages.some(existing => existing.url === page.url)) pages.push(page);
+  };
+  const done = () => Boolean(readControls(pages)) || looksSignedOut(pages);
+
+  // The form page learned during sign-in or the last refresh: one request
+  // instead of a frame crawl. A portal that moved it falls through below.
+  if (session.attendanceControlsUrl) {
+    try {
+      const page = await requestIms(session, session.attendanceControlsUrl, { referer: session.navigationUrls[0] });
+      add({ url: page.url, html: page.html });
+      if (done()) return pages;
+    } catch {
+      // Stale link; the crawl below rediscovers it.
+    }
+  }
+
+  // The pages reached during sign-in already include the attendance form. Ask
+  // for them together: walking each one's frames in turn was the whole wait.
+  const known = session.navigationUrls.slice(0, 4);
+  const direct = await Promise.allSettled(
+    known.map(url => requestIms(session, url, { referer: session.navigationUrls?.[0] ?? session.loginUrl })),
+  );
+  for (const result of direct) {
+    if (result.status === 'fulfilled') add({ url: result.value.url, html: result.value.html });
+  }
+  if (done()) return pages;
+
   for (const url of session.navigationUrls) {
-    const loaded = await readImsFrames(session, url, undefined, maxPages);
-    for (const page of loaded) if (!pages.some(existing => existing.url === page.url)) pages.push(page);
-    if (readControls(pages)) break;
-    // IMS answers an expired session with its login page; nothing further in the
-    // queue can produce attendance tables, so report it straight away.
-    if (pages.some(page => /<input[^>]+type=["']?password/i.test(page.html))) break;
+    // Stop the frame walk the moment the dropdowns (or the portal's login form)
+    // are in hand, so a refresh is a couple of requests, not dozens.
+    const loaded = await readImsFrames(
+      session,
+      url,
+      undefined,
+      maxPages,
+      undefined,
+      current => Boolean(readControls(current)) || looksSignedOut(current),
+    );
+    for (const page of loaded) add(page);
+    if (done()) break;
   }
   return pages;
 }
@@ -165,6 +199,8 @@ export async function submitAttendance(
   const submit = form.find('input[type=submit], input[type=button], button[type=submit], button:not([type])').first();
   const submitName = submit.attr('name');
   if (submitName) fields.append(submitName, submit.attr('value') ?? submit.text().trim());
+  // Remember the form page so the next refresh skips the frame crawl.
+  session.attendanceControlsUrl = controls.page.url;
   const action = new URL(form.attr('action') || controls.page.url, controls.page.url).href;
   const method = (form.attr('method') ?? 'get').toLowerCase();
   const page = await requestIms(session, action, {

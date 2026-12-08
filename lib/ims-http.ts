@@ -26,6 +26,8 @@ export type ImsHttpSession = {
   /** Authenticated My Activities link, captured at login for timetable discovery. */
   activitiesUrl?: string;
   studentRoll?: string;
+  /** The frame that carries the attendance form, so a refresh can skip the crawl. */
+  attendanceControlsUrl?: string;
   academicYearValue?: string;
   semesterValue?: string;
 };
@@ -288,6 +290,8 @@ export async function readImsFrames(
   referer = IMS_BASE_URL,
   maxPages = 24,
   initialPage?: ImsHttpPage,
+  /** Called after each batch; returning true stops the walk early. */
+  stopWhen?: (pages: ImsHttpPage[]) => boolean,
 ): Promise<ImsHttpPage[]> {
   const pages: ImsHttpPage[] = [];
   const queued: { url: string; referer: string }[] = [];
@@ -313,7 +317,7 @@ export async function readImsFrames(
 
   while (queued.length && pages.length < maxPages) {
     // Concurrently fetch queued frames in batches to avoid slow serial round-trips
-    const batch = queued.splice(0, Math.min(4, maxPages - pages.length));
+    const batch = queued.splice(0, Math.min(6, maxPages - pages.length));
     const results = await Promise.allSettled(
       batch.map(item => requestIms(session, item.url, { referer: item.referer }))
     );
@@ -338,6 +342,9 @@ export async function readImsFrames(
         }
       });
     }
+    // Callers usually need one thing from these pages (a link or the form
+    // dropdowns). Once it is on screen, walking more frames only adds delay.
+    if (stopWhen?.(pages)) break;
   }
   return pages;
 }

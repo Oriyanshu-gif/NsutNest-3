@@ -26,6 +26,8 @@ import { resolveSemester, resolveYear } from '../../../../lib/ims-period';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+/** A sign-in drives several real portal pages; the default limit cuts it short. */
+export const maxDuration = 60;
 
 /**
  * Login attempts are the expensive, abuse-prone part of the flow: each one drives
@@ -50,7 +52,12 @@ function rememberProfileLink(session: ImsHttpSession, pages: ImsHttpPage[]) {
 }
 
 async function navigateAfterLogin(session: ImsHttpSession, loginResponse: ImsHttpPage) {
-  let pages = await readImsFrames(session, loginResponse.url, undefined, 24, loginResponse);
+  // Stop the post-login walk once both links the session needs are on screen:
+  // crawling the remaining frames only delays the CAPTCHA-to-attendance path.
+  let pages = await readImsFrames(
+    session, loginResponse.url, undefined, 24, loginResponse,
+    current => Boolean(findLink(current, /^My Activities$/i)) && Boolean(findLink(current, /^(?:my\s+)?(?:student\s+)?profile$/i)),
+  );
   rememberProfileLink(session, [{ url: loginResponse.url, html: loginResponse.html }, ...pages]);
   const activities = findLink(pages, /^My Activities$/i);
   if (!activities) throw new Error('Login succeeded, but the IMS My Activities link was not found in its returned pages.');
@@ -60,7 +67,7 @@ async function navigateAfterLogin(session: ImsHttpSession, loginResponse: ImsHtt
   // Fast path: My Attendance link is often directly on activitiesPage without needing to crawl its subframes
   let attendance = findLink([activitiesPage], /^My Attendance$/i);
   if (!attendance) {
-    pages = await readImsFrames(session, activitiesPage.url, activities.page.url, 12, activitiesPage);
+    pages = await readImsFrames(session, activitiesPage.url, activities.page.url, 12, activitiesPage, current => Boolean(findLink(current, /^My Attendance$/i)));
     rememberProfileLink(session, pages);
     attendance = findLink(pages, /^My Attendance$/i);
   } else {
@@ -73,7 +80,7 @@ async function navigateAfterLogin(session: ImsHttpSession, loginResponse: ImsHtt
   if (readControls([attendancePage])) {
     pages = [attendancePage];
   } else {
-    pages = await readImsFrames(session, attendancePage.url, attendance.page.url, 12, attendancePage);
+    pages = await readImsFrames(session, attendancePage.url, attendance.page.url, 12, attendancePage, current => Boolean(readControls(current)));
   }
   rememberProfileLink(session, pages);
   session.navigationUrls = [...new Set([attendancePage.url, ...pages.map(page => page.url)])];
