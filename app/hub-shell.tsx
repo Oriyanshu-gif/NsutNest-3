@@ -453,6 +453,8 @@ export function ImsLoginGate() {
   const savedAccount = !confirmation && savedCredentials && Boolean(roll.trim()) && Boolean(password);
   const printing = signInPurpose === "print";
   const loginOnly = open && !attendance && !syncing;
+  /** Saved ID + password: the gate asks for the CAPTCHA and its input, nothing else. */
+  const minimalGate = savedAccount;
 
   // A fresh device gets the sign-in as the whole page: the dashboard behind it
   // must not scroll, or the browser paints its own scrollbar over the login.
@@ -476,8 +478,8 @@ export function ImsLoginGate() {
     {attendance && !open && <button className="imsSessionButton" type="button" onClick={() => setOpen(true)} suppressHydrationWarning><Activity size={15} /> {attendance.roll || "IMS connected"}</button>}
     {attendance && open && <div className="imsLoggedInBanner" suppressHydrationWarning><span><b>{attendance.name || attendance.roll}</b> · attendance saved on this device{attendance.syncedAt ? ` · synced ${new Date(attendance.syncedAt).toLocaleString()}` : ""}</span><button type="button" onClick={() => startResync()}><RefreshCw size={14}/> Sync again</button><button type="button" onClick={() => setOpen(false)}>Continue to dashboard</button><button type="button" onClick={logout} aria-label="Log out of IMS"><LogOut size={15}/></button></div>}
     {((open && !attendance) || syncing) && <div className="imsGateBackdrop" role="dialog" aria-modal="true" aria-labelledby="imsGateTitle">
-      <div className="imsGateShell">
-      <aside className="imsGateAside">
+      <div className={`imsGateShell${minimalGate ? " isMinimal" : ""}`}>
+      {!minimalGate && <aside className="imsGateAside">
         <BrandLogo />
         <h1 className="imsGateAsideTitle">Your whole semester, one sign-in away.</h1>
         <ul className="imsGateAsideList">
@@ -486,15 +488,15 @@ export function ImsLoginGate() {
           <li><CalendarDays size={15} aria-hidden="true" /> Timetable and notices that keep working offline</li>
         </ul>
         <p className="imsGateAsideNote">Unofficial student project. Your IMS password goes only to NSUT&apos;s portal.</p>
-      </aside>
+      </aside>}
       <form className="imsGateCard" onSubmit={submit}>
-        <div className="imsGateHead">
+        {minimalGate ? <h2 id="imsGateTitle" className="imsGateTitleHidden">IMS CAPTCHA</h2> : <div className="imsGateHead">
           <div className="imsGateMark"><LockKeyhole size={18}/></div>
           <div>
             <div className="imsGateEyebrow">{confirmation ? "Verify attendance period" : syncing ? (printing ? "IMS sign-in" : "Refresh saved attendance") : "IMS portal sign-in"}</div>
-            <h2 id="imsGateTitle">{confirmation ? "Confirm your IMS selection" : syncing ? (printing ? "Sign in to print your profile" : "Refresh IMS attendance") : "Connect to NSUT IMS"}</h2>
+            <h2>{confirmation ? "Confirm your IMS selection" : syncing ? (printing ? "Sign in to print your profile" : "Refresh IMS attendance") : "Connect to NSUT IMS"}</h2>
           </div>
-        </div>
+        </div>}
         {confirmation ? <>
           <p className="imsGateIntro">{confirmation.message} Pick from the options IMS returned.</p>
           {confirmation.required.academicYear
@@ -514,6 +516,9 @@ export function ImsLoginGate() {
               </label>
             : <p className="imsDetectedSelection">Semester detected from IMS: <b>{confirmation.semesterOptions.find(option => option.value === selectedSemester)?.label ?? selectedSemester}</b></p>}
         </> : <>
+          {minimalGate ? (
+            <button className="imsGateSwitch" type="button" onClick={useDifferentAccount} disabled={loading || captchaLoading}>Use a different account</button>
+          ) : <>
           <p className="imsGateIntro">{gateIntro}</p>
           {savedAccount ? (
             <div className="imsSavedAccount">
@@ -527,6 +532,7 @@ export function ImsLoginGate() {
             <label>Roll number<input ref={rollRef} name="username" autoComplete="username" enterKeyHint="next" value={roll} onChange={e => updateRoll(e.target.value)} required placeholder="Enter your roll number" /></label>
             <label>Password<span className="imsPasswordWrap"><input name="password" autoComplete="current-password" type={showPassword ? "text" : "password"} value={password} onChange={e => updatePassword(e.target.value)} required placeholder="Your portal password" /><button type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></span></label>
           </>}
+          </>}
           {captchaRequired && <>
             <div className="imsCaptchaHead"><label htmlFor="imsCaptchaInput">Captcha from the portal</label>
               <button className="imsCaptchaLink" type="button" onClick={() => void newCaptcha()} disabled={captchaLoading || loading}><RefreshCw size={12}/> New code</button>
@@ -539,8 +545,8 @@ export function ImsLoginGate() {
                     : <><span>CAPTCHA unavailable</span><button type="button" onClick={() => void newCaptcha()} disabled={loading}>Try again</button></>}</div>}
             </div>
             <input id="imsCaptchaInput" className="imsCaptchaInput" ref={captchaRef} value={captchaText} onChange={e => setCaptchaText(e.target.value)} required placeholder="Type the characters you see" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="go" aria-describedby="imsCaptchaHint" />
-            <small className="imsCaptchaHint" id="imsCaptchaHint">Wrong code? Only the image reloads — your details stay.</small>
-            <p className="imsCaptchaNote">This code is IMS&apos;s own — NsutNest never solves it. Enter it once and, while this tab stays open, IMS will not ask again for about 12 hours.</p>
+            {!minimalGate && <small className="imsCaptchaHint" id="imsCaptchaHint">Wrong code? Only the image reloads — your details stay.</small>}
+            {!minimalGate && <p className="imsCaptchaNote">This code is IMS&apos;s own — NsutNest never solves it. Enter it once and, while this tab stays open, IMS will not ask again for about 12 hours.</p>}
           </>}
         </>}
         {error && <div className="imsGateError" role="alert">{error}</div>}
@@ -550,7 +556,7 @@ export function ImsLoginGate() {
             : confirmation ? "Confirm & load attendance" : syncing ? (printing ? "Sign in & print profile" : "Refresh attendance") : "Sign in"}
         </button>
         {syncing && !confirmation && <button className="imsGateCancel" type="button" onClick={cancelResync}>Cancel refresh</button>}
-        {!confirmation && <p className="imsGateFoot"><ShieldCheck size={13} aria-hidden="true" /> You type the CAPTCHA yourself — your password goes only to NSUT IMS.</p>}
+        {!confirmation && !minimalGate && <p className="imsGateFoot"><ShieldCheck size={13} aria-hidden="true" /> You type the CAPTCHA yourself — your password goes only to NSUT IMS.</p>}
       </form>
       </div>
     </div>}
