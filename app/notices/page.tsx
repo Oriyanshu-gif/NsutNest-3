@@ -1,26 +1,27 @@
 "use client";
 
 /**
- * Latest IMS notices, kept short and direct.
+ * Every notice on the IMS board, in one list.
  *
- * Each row opens the original PDF through the proxy; there is no intermediate
- * detail page, no read/unread state and no pinning. Older notices stay on the
- * official IMS board, linked at the bottom.
+ * The board is public data, so this page shows all of it: a title search, a
+ * branch/department picker, and one row per circular that opens the original
+ * PDF through the proxy. The picker's value lives in the shared notice store,
+ * so it survives a reload like the read state does.
  */
 
 import { useMemo, useState } from "react";
-import { AlertTriangle, Bell, ExternalLink, RefreshCw, Search, SearchX } from "lucide-react";
+import { AlertTriangle, Bell, ExternalLink, Filter, RefreshCw, Search, SearchX } from "lucide-react";
 import HubShell from "../app-shell";
 import { OfflineBanner, Skeleton, useOnlineStatus } from "../ui";
 import {
   exactNoticeDate,
   refreshNotices,
   relativeNoticeDate,
+  setNoticeFilter,
   useNoticeStore,
   type Notice,
 } from "../../lib/notices-client";
 
-const LATEST_LIMIT = 10;
 const IMS_BOARD = "https://www.imsnsit.org/imsnsit/notifications.php";
 
 export default function NoticesPage() {
@@ -38,13 +39,30 @@ function NoticesBody() {
   const [retrying, setRetrying] = useState(false);
 
   const notices = store.payload?.notices ?? [];
-  const latest = useMemo(() => {
+  const branch = store.filter.department;
+
+  // Branches come from the board itself; a saved branch that is no longer listed
+  // stays selectable so the filter never silently resets.
+  const branches = useMemo(() => {
+    const found = new Set<string>();
+    for (const notice of notices) if (notice.department) found.add(notice.department);
+    return [...found].sort((a, b) => a.localeCompare(b));
+  }, [notices]);
+  const branchOptions = branch !== "All" && !branches.includes(branch) ? [branch, ...branches] : branches;
+
+  const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return [...notices]
       .sort((a, b) => b.isoDate.localeCompare(a.isoDate))
-      .filter((notice) => !needle || notice.title.toLowerCase().includes(needle))
-      .slice(0, LATEST_LIMIT);
-  }, [notices, query]);
+      .filter((notice) => branch === "All" || notice.department === branch)
+      .filter(
+        (notice) =>
+          !needle ||
+          `${notice.title} ${notice.department} ${notice.publishedBy}`.toLowerCase().includes(needle),
+      );
+  }, [notices, query, branch]);
+
+  const filtered = Boolean(query.trim()) || branch !== "All";
 
   async function retry() {
     if (retrying) return;
@@ -56,13 +74,18 @@ function NoticesBody() {
     }
   }
 
+  function clearFilters() {
+    setQuery("");
+    setNoticeFilter({ department: "All" });
+  }
+
   return (
     <div className="ntShell">
       <header className="ntHeader">
         <div>
           <small className="panelKicker">Circulars &amp; orders</small>
           <h1>Notices</h1>
-          <p>Latest circulars from the IMS board. Tap a notice to open the original PDF.</p>
+          <p>Every circular on the IMS board. Search by title, or pick your branch to see only its notices.</p>
         </div>
         {store.payload && (
           <div className="ntHeaderSide">
@@ -77,15 +100,15 @@ function NoticesBody() {
         <OfflineBanner lastSynced={store.payload.fetchedAt} onRetry={retry} retrying={retrying} />
       )}
 
-      <div className="ntToolbar">
+      <div className="ntFilters">
         <label className="ntSearch">
           <Search size={17} aria-hidden="true" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search notice titles"
+            placeholder="Search notices"
             type="search"
-            aria-label="Search notices by title"
+            aria-label="Search notices by title, branch or publisher"
             enterKeyHint="search"
           />
           {query && (
@@ -93,6 +116,22 @@ function NoticesBody() {
               ×
             </button>
           )}
+        </label>
+
+        <label className="ntSelect">
+          <Filter size={16} aria-hidden="true" />
+          <select
+            value={branch}
+            onChange={(event) => setNoticeFilter({ department: event.target.value })}
+            aria-label="Show notices from one branch or department"
+          >
+            <option value="All">All branches</option>
+            {branchOptions.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
         </label>
       </div>
 
@@ -110,35 +149,33 @@ function NoticesBody() {
         <div className="hubCard ntPanel">
           <Skeleton rows={6} />
         </div>
-      ) : latest.length === 0 ? (
+      ) : visible.length === 0 ? (
         <div className="ntState">
-          {query ? <SearchX size={30} aria-hidden="true" /> : <Bell size={30} aria-hidden="true" />}
-          <h2>{query ? "No notices match" : "No notices on the board"}</h2>
+          {filtered ? <SearchX size={30} aria-hidden="true" /> : <Bell size={30} aria-hidden="true" />}
+          <h2>{filtered ? "No notices match" : "No notices on the board"}</h2>
           <p>
-            {query
-              ? "Try a different word, or clear the search."
+            {filtered
+              ? "Try a different word, another branch, or clear the filters."
               : "New circulars will appear here as soon as IMS publishes them."}
           </p>
-          {query && (
-            <button className="ntPrimary" type="button" onClick={() => setQuery("")}>
-              Clear search
+          {filtered && (
+            <button className="ntPrimary" type="button" onClick={clearFilters}>
+              Clear filters
             </button>
           )}
         </div>
       ) : (
         <div className="ntList">
-          {latest.map((notice) => (
+          {visible.map((notice) => (
             <NoticeRow key={`${notice.isoDate}-${notice.title}`} notice={notice} />
           ))}
         </div>
       )}
 
-      {latest.length > 0 && (
+      {visible.length > 0 && (
         <p className="ntFootNote">
           <Bell size={13} aria-hidden="true" />
-          {query
-            ? `${latest.length} matching notice${latest.length === 1 ? "" : "s"}`
-            : `Latest ${latest.length} notice${latest.length === 1 ? "" : "s"}`}
+          {filtered ? `${visible.length} of ${notices.length} notices` : `All ${notices.length} notices`}
           <span aria-hidden="true">·</span>
           <a href={IMS_BOARD} target="_blank" rel="noopener noreferrer">
             Full IMS board <ExternalLink size={12} aria-hidden="true" />

@@ -24,7 +24,6 @@ import {
   CalendarPlus,
   ChevronRight,
   Clock,
-  Printer,
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
@@ -321,6 +320,11 @@ function OverviewBody() {
   const laterExams = nextExam ? studentExams.filter((exam) => exam.code !== nextExam.code) : studentExams;
   const nextCountdown = nextExam ? getExamCountdown(nextExam.isoDate) : null;
 
+  // Sheet matched and every paper is in the past: this semester's exams are over.
+  const semesterDone = Boolean(liveAttendance && studentExams.length && !nextExam);
+  const attendanceSemester = Number(liveAttendance?.selectedSemester || liveAttendance?.semester) || null;
+  const nextSemester = semesterDone && attendanceSemester ? attendanceSemester + 1 : null;
+
   const timetableToday = useMemo(() => {
     if (!timetable || !campusClock) return [];
     return timetable.slots.filter((slot) => slot.day === campusClock.day);
@@ -424,10 +428,16 @@ function OverviewBody() {
           <div className="nestHeroTop">
             <span className="nestHeroKicker">
               <span className="nestHeroDot" aria-hidden="true" />
-              {nextExam ? "Next exam" : "Next up"}
+              {nextExam ? "Next exam" : semesterDone ? "Semester done" : "Next up"}
             </span>
             <span className="nestHeroCountdown">
-              {nextExam && nextCountdown ? nextCountdown.label.toLowerCase() : studentExams.length ? "Sheet complete" : "—"}
+              {nextExam && nextCountdown
+                ? nextCountdown.label.toLowerCase()
+                : semesterDone
+                  ? "All exams over"
+                  : studentExams.length
+                    ? "Sheet complete"
+                    : "—"}
             </span>
           </div>
 
@@ -448,23 +458,34 @@ function OverviewBody() {
             </>
           ) : (
             <>
-              <h2 id="nextExamTitle">{liveAttendance ? "No upcoming exam on the final sheet" : "Connect IMS to see your exam dates"}</h2>
+              <h2 id="nextExamTitle">
+                {semesterDone
+                  ? nextSemester
+                    ? `End-sem done. Sem ${nextSemester} next.`
+                    : "End-sem exams are done"
+                  : liveAttendance
+                    ? "No upcoming exam on the final sheet"
+                    : "Connect IMS to see your exam dates"}
+              </h2>
               <p className="nestHeroMeta">
-                {liveAttendance
-                  ? "Your current subjects are matched against the official COE date sheet."
-                  : "Attendance and your personalised end-sem schedule load together."}
+                {semesterDone
+                  ? `Results appear on the Results tab once COE publishes them${nextSemester ? `, and Sem ${nextSemester} timetable loads with your first IMS sync` : ""}.`
+                  : liveAttendance
+                    ? "Your current subjects are matched against the official COE date sheet."
+                    : "Attendance and your personalised end-sem schedule load together."}
               </p>
             </>
           )}
 
           <div className="nestHeroActions">
-            <Link className="nestBtn nestBtnLight" href="#exams">
-              Full schedule <ChevronRight size={14} aria-hidden="true" />
-            </Link>
             {nextExam ? (
               <button className="nestBtn nestBtnGhost" type="button" onClick={() => downloadExamCalendar([nextExam], rawName || "nsut-nest")}>
                 <CalendarPlus size={14} aria-hidden="true" /> Add to calendar
               </button>
+            ) : semesterDone ? (
+              <Link className="nestBtn nestBtnGhost" href="/results">
+                Results <ChevronRight size={14} aria-hidden="true" />
+              </Link>
             ) : !liveAttendance ? (
               <button className="nestBtn nestBtnGhost" type="button" onClick={() => requestAttendanceRefresh()}>
                 <Activity size={14} aria-hidden="true" /> Connect IMS
@@ -640,68 +661,6 @@ function OverviewBody() {
                 </a>
               ))}
             </div>
-          )}
-        </section>
-
-                  <section className="nestSection" id="exams" aria-labelledby="examScheduleTitle">
-          <div className="nestSectionHead">
-            <div>
-              <p className="nestKicker">Exam schedule</p>
-              <h2 id="examScheduleTitle">Final end-sem sheet</h2>
-            </div>
-            <span className="nestTag">Final</span>
-          </div>
-
-          {!attendanceReady ? (
-            <Skeleton rows={3} />
-          ) : !liveAttendance ? (
-            <div className="nestEmpty nestEmptyOnCard">
-              <CalendarDays size={22} aria-hidden="true" />
-              <div><b>Connect IMS to see your exams</b><p>Your registered subjects are matched with the official COE date sheet.</p></div>
-              <button className="nestBtn nestBtnSmall" type="button" onClick={() => requestAttendanceRefresh()}>Connect IMS</button>
-            </div>
-          ) : !studentExams.length ? (
-            <div className="nestEmpty nestEmptyOnCard">
-              <CalendarDays size={22} aria-hidden="true" />
-              <div><b>No exams on the final sheet</b><p>Your current subjects are practical or continuous-evaluation courses.</p></div>
-            </div>
-          ) : (
-            <>
-              <div className="nestExamRows">
-                {studentExams.map((exam) => {
-                  const { dayOfWeek, formattedDate } = formatExamDate(exam.isoDate);
-                  const countdown = getExamCountdown(exam.isoDate);
-                  const isNext = exam.code === nextExam?.code;
-                  return (
-                    <div className={`nestExamRow ${isNext ? "isNext" : ""}`} key={`${exam.code}-${exam.isoDate}`}>
-                      <div className="nestExamDate">
-                        <b>{formattedDate.split(" ")[0]}</b>
-                        <span>{formattedDate.split(" ")[1]}</span>
-                        <small>{dayOfWeek.slice(0, 3)}</small>
-                      </div>
-                      <div className="nestExamBody">
-                        <h3>{exam.name}</h3>
-                        <p>
-                          {exam.code} · {exam.shift}
-                          <span className={`nestExamDays ${countdown.status}`}>{countdown.label}</span>
-                        </p>
-                        {isNext && <em>Next exam</em>}
-                      </div>
-                      <button
-                        className="nestExamAdd"
-                        type="button"
-                        onClick={() => window.print()}
-                        aria-label="Print exam sheet"
-                        title="Print exam sheet"
-                      >
-                        <Printer size={15} aria-hidden="true" />
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-              <p className="nestReminder"><BellRing size={13} aria-hidden="true" /> Results include SGPA and grade details.</p>
-            </>
           )}
         </section>
 

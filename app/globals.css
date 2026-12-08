@@ -1078,6 +1078,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .ntFootNote{flex-wrap:wrap}
 .ntFootNote a{display:inline-flex;align-items:center;gap:4px;color:#8fd6b1;text-decoration:none;font-weight:600}
 .ntFootNote a:hover{text-decoration:underline}
+/* Notices: search + branch filter row above the full list. */
+.ntFilters{display:flex;flex-direction:column;gap:9px}
+.ntSelect{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 12px;border:1px solid #28333f;border-radius:9px;background:#0b1015;color:var(--muted)}
+.ntSelect:focus-within{border-color:#3b4b5c;box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+.ntSelect select{flex:1;min-width:0;height:44px;border:0;background:transparent;color:var(--text);font-size:0.8125rem;outline:0}
+.ntSelect select option{background:#0b1015;color:var(--text)}
+@media(min-width:640px){.ntFilters{flex-direction:row;align-items:center}.ntFilters .ntSearch{flex:1}.ntSelect{width:270px;flex:none}}
 
 /* ---------- Attendance: compact, touch-first panel ---------- */
 .attDelta.good{color:var(--green);background:var(--green-soft);border:1px solid #1d3d2b}
