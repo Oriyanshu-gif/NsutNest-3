@@ -133,13 +133,14 @@ function WhatsNew({ roll }: { roll: string }) {
 }
 
 export function ImsLoginGate() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(true);
   const [sessionId, setSessionId] = useState("");
   const [roll, setRoll] = useState("");
   /**
    * Whether both an ID and a password were stored on this device at mount. When
-   * they were, the gate asks only for the CAPTCHA; the saved pair is submitted
-   * behind it. Set from storage, not from typing, so the form cannot swap itself
+   * they were, the saved pair signs in by itself and the server reads the
+   * CAPTCHA. Set from storage, not from typing, so the form cannot swap itself
    * out mid-password on a first sign-in.
    */
   const [savedCredentials, setSavedCredentials] = useState(false);
@@ -221,6 +222,9 @@ export function ImsLoginGate() {
           writeStoredAttendance(JSON.stringify(normalized));
           setAttendance(normalized);
           setOpen(false);
+          // Every open pulls fresh numbers. The attendance tab starts its own
+          // refresh, so skip it there to avoid two in flight.
+          if (pathname !== "/attendance" && readRememberedImsId() && readRememberedPassword()) void resyncRef.current();
           return;
         }
         clearStoredAttendance();

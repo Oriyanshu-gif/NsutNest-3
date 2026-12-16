@@ -112,7 +112,7 @@ function AttendanceBody() {
   }, []);
 
   // Opening the tab always pulls the newest numbers. The gate reuses the live IMS
-  // session, so it asks for the CAPTCHA only when that session has actually died.
+  // session, or signs in again with saved credentials; the CAPTCHA is read on the server.
   useEffect(() => {
     if (navigator.onLine === false) return;
     // Deferred: the sign-in gate mounts its refresh listener alongside this page.
