@@ -47,6 +47,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: __dirname,
+  // tesseract.js starts its own worker at runtime, so keep it unbundled, and
+  // ship the digit model with the route that reads the IMS CAPTCHA.
+  serverExternalPackages: ["tesseract.js"],
+  outputFileTracingIncludes: { "/api/ims/session": ["./lib/tessdata/**"] },
   ...(bundling ? { output: "export", images: { unoptimized: true }, trailingSlash: true } : {}),
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -21,7 +21,7 @@ import {
   sessionMatchesId,
   type ImsHttpSession,
 } from '../lib/ims-http';
-import { loginFailureMessage, safeUpstreamError } from '../lib/ims-auth-errors';
+import { isCaptchaFailure, loginFailureMessage, safeUpstreamError } from '../lib/ims-auth-errors';
 import { rateLimit } from '../lib/rate-limit';
 
 function baseSession(): ImsHttpSession {
@@ -110,12 +110,14 @@ assert.equal(
 );
 
 // --- Login failure copy ---------------------------------------------------
-assert.match(loginFailureMessage('Invalid Security Number'), /CAPTCHA/, 'a wrong CAPTCHA is named');
+assert.match(loginFailureMessage('Invalid Security Number'), /automatic sign-in/, 'a wrong CAPTCHA is named');
+assert.equal(isCaptchaFailure('Invalid Security Number'), true, 'a wrong CAPTCHA is worth another try');
+assert.equal(isCaptchaFailure('Password does not match'), false, 'bad credentials are not retried as a CAPTCHA');
 assert.match(loginFailureMessage('Password does not match'), /IMS ID and password/, 'bad credentials are named');
 assert.match(loginFailureMessage('Your login account is not activated'), /activation/i, 'activation is explained');
 assert.match(
   loginFailureMessage('something the portal printed'),
-  /Check your ID, password and CAPTCHA/,
+  /Check your ID and password/,
   'an unrecognised failure still gives a next step',
 );
 

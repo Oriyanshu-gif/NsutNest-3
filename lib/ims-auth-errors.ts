@@ -6,18 +6,23 @@
  * messages are neither useful nor safe to hand to the browser.
  */
 
+/** True when IMS refused the CAPTCHA, not the credentials: worth another automatic try. */
+export function isCaptchaFailure(portalMessage: string): boolean {
+  return /invalid\s+(?:security\s+number|captcha)|(?:captcha|security\s+number).{0,30}(?:invalid|incorrect|wrong|does not match)/i.test(portalMessage);
+}
+
 /** Maps the message IMS prints on a failed login to a next step for the student. */
 export function loginFailureMessage(portalMessage: string): string {
   if (/(?:account|login).{0,40}(?:not activated|needs? activation|activation required)|activation required/i.test(portalMessage)) {
     return 'Your account may need activation. Use “Generate New Password” on the official IMS portal.';
   }
-  if (/invalid\s+(?:security\s+number|captcha)|(?:captcha|security\s+number).{0,30}(?:invalid|incorrect|wrong|does not match)/i.test(portalMessage)) {
-    return 'The CAPTCHA did not match. Enter the refreshed image and try again.';
+  if (isCaptchaFailure(portalMessage)) {
+    return 'IMS did not accept the automatic sign-in attempt. Please try again.';
   }
   if (/password.{0,30}(?:does not match|doesn.t match|incorrect|invalid)|(?:invalid|incorrect).{0,20}(?:password|user\s*id)|login failed/i.test(portalMessage)) {
     return 'Sign-in failed. Check your IMS ID and password, then try again.';
   }
-  return 'Sign-in failed. Check your ID, password and CAPTCHA, then try again.';
+  return 'Sign-in failed. Check your ID and password, then try again.';
 }
 
 /**
@@ -26,7 +31,7 @@ export function loginFailureMessage(portalMessage: string): string {
  * which is why this is reported as 401 and not as "try again in a minute".
  */
 export const IMS_PASSWORD_REJECTED =
-  'IMS did not accept your IMS password. Enter your current password with the refreshed CAPTCHA and sign in again.';
+  'IMS did not accept your IMS password. Enter your current password and sign in again.';
 
 export type SafeUpstreamError = { message: string; status: number };
 

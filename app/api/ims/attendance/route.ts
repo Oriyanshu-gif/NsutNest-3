@@ -13,7 +13,7 @@ import {
   clearImsSession,
   readImsSessionFrom,
 } from '../../../../lib/ims-http';
-import { loginFailureMessage, safeUpstreamError } from '../../../../lib/ims-auth-errors';
+import { isCaptchaFailure, loginFailureMessage, safeUpstreamError } from '../../../../lib/ims-auth-errors';
 import { rateLimit, requestKey } from '../../../../lib/rate-limit';
 import {
   confirmationResponse,
@@ -145,7 +145,8 @@ export async function POST(request: NextRequest) {
           .filter(text => text && !/to activate your login account,?\s*please click on generate new password/i.test(text))
           .join(' ');
         const message = loginFailureMessage(errorText);
-        const response = NextResponse.json({ error: message }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
+        // Tells the client a misread CAPTCHA is worth another automatic try.
+        const response = NextResponse.json({ error: message, captchaFailed: isCaptchaFailure(errorText) }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
         clearImsSession(response);
         return response;
       }

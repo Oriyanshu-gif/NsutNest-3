@@ -11,10 +11,12 @@ import {
   setImsSession,
 } from '../../../../lib/ims-http';
 import { safeUpstreamError } from '../../../../lib/ims-auth-errors';
+import { solveCaptchaImage } from '../../../../lib/ims-ocr';
 import { rateLimit, requestKey } from '../../../../lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 30;
 
 /** Starting a CAPTCHA session is cheap for us but hits the portal, so cap bursts. */
 const SESSION_LIMIT = { limit: 20, windowMs: 60_000 };
@@ -107,14 +109,13 @@ export async function POST(request: NextRequest) {
     if (!image.contentType.toLowerCase().startsWith('image/')) {
       throw new Error('IMS returned a web page instead of the CAPTCHA image. Refresh and try again.');
     }
+    const captchaText = await solveCaptchaImage(image.bytes).catch(() => '');
     const response = NextResponse.json({
       sessionId: session.id,
       captcha: `data:${image.contentType};base64,${image.bytes.toString('base64')}`,
+      // The server reads the CAPTCHA itself; the browser submits this text.
+      captchaText,
       expiresInSeconds: IMS_SESSION_SECONDS,
-      // IMS exposes no sanctioned API or authorised automated verification, so a
-      // human must always read the CAPTCHA. The login form renders its fields from
-      // this flag rather than assuming, so an officially authorised two-field flow
-      // could be wired in later without touching the UI.
       captchaRequired: true,
     }, { headers: { 'Cache-Control': 'no-store' } });
     setImsSession(response, session);

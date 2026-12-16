@@ -77,7 +77,7 @@ type AttendanceConfirmation = {
   required: { academicYear: boolean; semester: boolean };
   message: string;
 };
-type AttendanceApiResponse = LiveAttendance | AttendanceConfirmation | { error?: string };
+type AttendanceApiResponse = LiveAttendance | AttendanceConfirmation | { error?: string; captchaFailed?: boolean };
 type RefreshApiResponse = Partial<LiveAttendance> & Partial<AttendanceConfirmation> & { error?: string; needsLogin?: boolean };
 
 /** Server-side CAPTCHA session lifetime, in seconds (lib/ims-http.ts IMS_SESSION_SECONDS). */
@@ -135,7 +135,6 @@ function WhatsNew({ roll }: { roll: string }) {
 export function ImsLoginGate() {
   const [open, setOpen] = useState(true);
   const [sessionId, setSessionId] = useState("");
-  const [captcha, setCaptcha] = useState("");
   const [roll, setRoll] = useState("");
   /**
    * Whether both an ID and a password were stored on this device at mount. When
@@ -145,7 +144,6 @@ export function ImsLoginGate() {
    */
   const [savedCredentials, setSavedCredentials] = useState(false);
   const [password, setPassword] = useState("");
-  const [captchaText, setCaptchaText] = useState("");
   const [confirmation, setConfirmation] = useState<AttendanceConfirmation | null>(null);
   const [confirmedYear, setConfirmedYear] = useState("");
   const [confirmedSemester, setConfirmedSemester] = useState("");
@@ -158,28 +156,27 @@ export function ImsLoginGate() {
   const [syncing, setSyncing] = useState(false);
   /** Why the card is open; only the copy differs between a refresh and a print. */
   const [signInPurpose, setSignInPurpose] = useState<"refresh" | "print">("refresh");
-  /**
-   * Whether IMS requires a human-read CAPTCHA. Always true today: the portal has
-   * no sanctioned API or authorised automated verification. The flag comes from
-   * the session endpoint so an officially authorised flow could omit the field.
-   */
-  const [captchaRequired, setCaptchaRequired] = useState(true);
   /** When the currently shown CAPTCHA session was issued, to detect expiry. */
   const issuedAtRef = useRef(0);
+  /** The CAPTCHA text the server read for the current session. */
+  const captchaGuessRef = useRef("");
   const rollRef = useRef<HTMLInputElement>(null);
-  const captchaRef = useRef<HTMLInputElement>(null);
 
-  async function newCaptcha(preserveError = false) {
-    setCaptchaLoading(true); if (!preserveError) setError(""); setCaptchaText("");
+  async function newCaptcha(preserveError = false): Promise<{ sessionId: string; guess: string } | null> {
+    setCaptchaLoading(true); if (!preserveError) setError("");
     try {
       const res = await imsFetch("/api/ims/session", { method: "POST", cache: "no-store" });
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || "Could not start an IMS login session.");
+      const guess = typeof body.captchaText === "string" ? body.captchaText : "";
+      captchaGuessRef.current = guess;
       setSessionId(body.sessionId);
-      setCaptcha(body.captcha);
-      setCaptchaRequired(body.captchaRequired !== false);
       issuedAtRef.current = Date.now();
-    } catch (failure) { setError(failure instanceof Error ? failure.message : "Could not start sign-in right now. Please try again."); }
+      return { sessionId: body.sessionId, guess };
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Could not start sign-in right now. Please try again.");
+      return null;
+    }
     finally { setCaptchaLoading(false); }
   }
 
@@ -202,23 +199,14 @@ export function ImsLoginGate() {
     return () => window.clearTimeout(timer);
   }, [open, syncing, confirmation, sessionId, loading, captchaLoading]);
 
-  // Keyboard-first flow: start in the ID field, then move to the CAPTCHA once a
-  // fresh image is on screen. Intentionally not re-run on every keystroke.
+  // Keyboard-first flow: start in the ID field. Not re-run on every keystroke.
   useEffect(() => {
     if ((!open && !syncing) || confirmation) return;
-    (roll ? captchaRef.current : rollRef.current)?.focus();
+    if (!roll) rollRef.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, syncing, confirmation]);
 
-  useEffect(() => {
-    if (!captcha || captchaLoading || (!open && !syncing) || confirmation) return;
-    // Never steal the cursor from someone who is already typing their ID or
-    // password: a slow image fetch often lands mid-keystroke.
-    const active = document.activeElement;
-    const typing = active instanceof HTMLInputElement || active instanceof HTMLSelectElement || active instanceof HTMLTextAreaElement;
-    if (typing) return;
-    captchaRef.current?.focus();
-  }, [captcha, captchaLoading, open, syncing, confirmation]);
+  const autoSignInTriedRef = useRef(false);
 
   useEffect(() => {
     try {
@@ -240,6 +228,14 @@ export function ImsLoginGate() {
       }
     } catch {
       setError("Could not read saved sign-in details. Check your browser storage settings.");
+    }
+    // Saved ID + password: sign in by itself, the server reads the CAPTCHA.
+    const savedId = readRememberedImsId();
+    const savedPassword = readRememberedPassword();
+    if (savedId && savedPassword) {
+      autoSignInTriedRef.current = true;
+      void signIn(savedId, savedPassword);
+      return;
     }
     void newCaptcha(true);
   }, []);
@@ -264,60 +260,82 @@ export function ImsLoginGate() {
     setSavedCredentials(false);
   }
 
-  async function submit(e: FormEvent) {
-    e.preventDefault(); setLoading(true); setError("");
-    // Never submit with an expired session. A refreshed CAPTCHA requires the
-    // user to type its new characters; silently swapping it would also submit
-    // a stale session ID from this render.
-    if (!confirmation && (!sessionId || Date.now() - issuedAtRef.current >= (IMS_SESSION_TTL_SECONDS - SESSION_REUSE_MARGIN_SECONDS) * 1000)) {
-      await newCaptcha();
-      setError("Your CAPTCHA timed out. Enter the new characters shown and sign in again.");
-      setLoading(false);
-      return;
-    }
+  /**
+   * Signs in with the CAPTCHA the server read. A misread image is retried with a
+   * fresh session, up to three times, before the student sees an error.
+   */
+  async function signIn(rollValue: string, passwordValue: string) {
+    setLoading(true); setError("");
     let failureMessage = "Could not load attendance right now. Please try again.";
     try {
-      const isConfirming = confirmation !== null;
-      const res = await imsFetch("/api/ims/attendance", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        cache: "no-store",
-        body: JSON.stringify(isConfirming
-          ? {
-              sessionId: confirmation.sessionId,
-              confirmChoices: true,
-              academicYear: confirmedYear || confirmation.suggested.academicYear,
-              semester: confirmedSemester || confirmation.suggested.semester,
-            }
-          : { sessionId, roll, password, captcha: captchaText }),
-      });
-      const body = await res.json() as AttendanceApiResponse;
-      if ('needsConfirmation' in body && body.needsConfirmation) {
-        setConfirmation(body);
-        setSessionId(body.sessionId);
-        setConfirmedYear(body.suggested.academicYear);
-        setConfirmedSemester(body.suggested.semester);
-        setPassword("");
-        setCaptchaText("");
-        issuedAtRef.current = Date.now();
+      if (confirmation) {
+        const res = await imsFetch("/api/ims/attendance", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({
+            sessionId: confirmation.sessionId,
+            confirmChoices: true,
+            academicYear: confirmedYear || confirmation.suggested.academicYear,
+            semester: confirmedSemester || confirmation.suggested.semester,
+          }),
+        });
+        const body = await res.json() as AttendanceApiResponse;
+        if (!res.ok || !('subjects' in body)) {
+          if ('error' in body && body.error) failureMessage = body.error;
+          throw new Error("Attendance request failed.");
+        }
+        const payload = { ...body, roll: body.roll || rollValue.trim(), subjects: withResolvedSubjectNames(body.subjects) };
+        writeStoredAttendance(JSON.stringify(payload));
+        notifyAttendanceSync();
+        setAttendance(payload); setPassword(""); setConfirmation(null); setSyncing(false); setOpen(false);
         return;
       }
-      if (!res.ok || !('subjects' in body)) {
+      let currentSessionId = sessionId;
+      let guessed = captchaGuessRef.current;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        const fresh = !currentSessionId || !guessed || Date.now() - issuedAtRef.current >= (IMS_SESSION_TTL_SECONDS - SESSION_REUSE_MARGIN_SECONDS) * 1000;
+        if (fresh) {
+          const next = await newCaptcha(true);
+          if (!next) throw new Error("Could not start a sign-in session.");
+          if (!next.guess) { failureMessage = "Could not read the IMS CAPTCHA right now. Please try again."; throw new Error("Empty CAPTCHA read."); }
+          currentSessionId = next.sessionId; guessed = next.guess;
+        }
+        const res = await imsFetch("/api/ims/attendance", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({ sessionId: currentSessionId, roll: rollValue, password: passwordValue, captcha: guessed }),
+        });
+        const body = await res.json() as AttendanceApiResponse;
+        if ('needsConfirmation' in body && body.needsConfirmation) {
+          setConfirmation(body);
+          setSessionId(body.sessionId);
+          setConfirmedYear(body.suggested.academicYear);
+          setConfirmedSemester(body.suggested.semester);
+          setPassword("");
+          issuedAtRef.current = Date.now();
+          return;
+        }
+        if (res.ok && 'subjects' in body) {
+          const payload = {
+            ...body,
+            roll: body.roll || rollValue.trim(),
+            subjects: withResolvedSubjectNames(body.subjects),
+          };
+          writeStoredAttendance(JSON.stringify(payload));
+          notifyAttendanceSync();
+          setAttendance(payload); setPassword(""); setConfirmation(null); setSyncing(false); setOpen(false);
+          return;
+        }
         if ('error' in body && body.error) failureMessage = body.error;
-        // An expired session cannot be trusted for a manual retry: the submit
-        // button re-disables and the shown CAPTCHA is dead. Refresh it silently
-        // and tell the user to just press Sign in again.
-
+        // IMS read the image differently: fetch a fresh one and try again.
+        if ('captchaFailed' in body && body.captchaFailed && attempt < 3) {
+          currentSessionId = ""; guessed = ""; captchaGuessRef.current = "";
+          continue;
+        }
         throw new Error("Attendance request failed.");
       }
-      const payload = {
-        ...body,
-        roll: body.roll || roll.trim(),
-        subjects: withResolvedSubjectNames(body.subjects),
-      };
-      writeStoredAttendance(JSON.stringify(payload));
-      notifyAttendanceSync();
-      setAttendance(payload); setPassword(""); setCaptchaText(""); setConfirmation(null); setSyncing(false); setOpen(false);
     } catch {
       // A failed login consumes the portal CAPTCHA session. Start a fresh session,
       // but do not clear the error: otherwise the user sees no feedback.
@@ -327,7 +345,12 @@ export function ImsLoginGate() {
       // A password IMS refused will be refused again: drop the saved copy so the
       // student types the current one instead of replaying it from storage.
       if (failureMessage === IMS_PASSWORD_REJECTED) { clearRememberedPassword(); setPassword(""); setSavedCredentials(false); }
-    }    finally { setLoading(false); }
+    } finally { setLoading(false); }
+  }
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    await signIn(roll, password);
   }
 
   function logout() {
@@ -344,7 +367,7 @@ export function ImsLoginGate() {
     setSavedCredentials(false);
     notifyAttendanceSync();
     notifyProfileSync();
-    setAttendance(null); setRoll(""); setPassword(""); setCaptchaText(""); setConfirmation(null); setSessionId(""); setCaptcha(""); setSyncing(false); setOpen(true); void newCaptcha();
+    setAttendance(null); setRoll(""); setPassword(""); setConfirmation(null); setSessionId(""); setSyncing(false); setOpen(true); void newCaptcha();
   }
 
   /**
@@ -384,7 +407,6 @@ export function ImsLoginGate() {
         setConfirmedYear(confirmationBody.suggested.academicYear);
         setConfirmedSemester(confirmationBody.suggested.semester);
         setSyncing(true);
-        setCaptchaText("");
         return;
       }
       if (body.error) failure = body.error;
@@ -400,12 +422,16 @@ export function ImsLoginGate() {
     const savedPassword = readRememberedPassword() ?? "";
     setSyncing(true);
     setConfirmation(null);
-    setCaptchaText("");
     // Prefill from this device. Saving them is the student's own consent from the
     // sign-in card, and logging out still erases them.
     if (savedId) setRoll(savedId);
     setPassword(savedPassword);
-    setError(failure || "Your saved IMS session expired. Enter the CAPTCHA to refresh attendance.");
+    if (savedId && savedPassword) {
+      // Sign in by itself; the server reads the CAPTCHA.
+      await signIn(savedId, savedPassword);
+      return;
+    }
+    setError(failure || "Your saved IMS session expired. Sign in again to refresh attendance.");
     await newCaptcha(true);
   }
 
@@ -414,7 +440,6 @@ export function ImsLoginGate() {
     forgetCredentials();
     setRoll("");
     setPassword("");
-    setCaptchaText("");
     setError("");
   }
 
@@ -422,7 +447,6 @@ export function ImsLoginGate() {
     setSyncing(false);
     setConfirmation(null);
     setPassword("");
-    setCaptchaText("");
     setError("");
     setOpen(false);
   }
@@ -464,8 +488,8 @@ export function ImsLoginGate() {
   }, [loginOnly]);
   const gateIntro = savedAccount
     ? syncing
-      ? `Enter the CAPTCHA to ${printing ? "print your IMS profile" : "refresh attendance"} for ${roll.trim()} — your saved ID and password are sent with it.`
-      : `Signing in as ${roll.trim()} on this device. Enter the CAPTCHA to continue.`
+      ? `Signing in to ${printing ? "print your IMS profile" : "refresh attendance"} for ${roll.trim()} with your saved ID and password.`
+      : `Signing in as ${roll.trim()} on this device.`
     : syncing
       ? printing
         ? "Your IMS session expired. Sign in again and the printout opens by itself."
@@ -490,7 +514,7 @@ export function ImsLoginGate() {
         <p className="imsGateAsideNote">Unofficial student project. Your IMS password goes only to NSUT&apos;s portal.</p>
       </aside>}
       <form className="imsGateCard" onSubmit={submit}>
-        {minimalGate ? <h2 id="imsGateTitle" className="imsGateTitleHidden">IMS CAPTCHA</h2> : <div className="imsGateHead">
+        {minimalGate ? <h2 id="imsGateTitle" className="imsGateTitleHidden">IMS sign-in</h2> : <div className="imsGateHead">
           <div className="imsGateMark"><LockKeyhole size={18}/></div>
           <div>
             <div className="imsGateEyebrow">{confirmation ? "Verify attendance period" : syncing ? (printing ? "IMS sign-in" : "Refresh saved attendance") : "IMS portal sign-in"}</div>
@@ -533,30 +557,15 @@ export function ImsLoginGate() {
             <label>Password<span className="imsPasswordWrap"><input name="password" autoComplete="current-password" type={showPassword ? "text" : "password"} value={password} onChange={e => updatePassword(e.target.value)} required placeholder="Your portal password" /><button type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></span></label>
           </>}
           </>}
-          {captchaRequired && <>
-            <div className="imsCaptchaHead"><label htmlFor="imsCaptchaInput">Captcha from the portal</label>
-              <button className="imsCaptchaLink" type="button" onClick={() => void newCaptcha()} disabled={captchaLoading || loading}><RefreshCw size={12}/> New code</button>
-            </div>
-            <div className="imsCaptchaFigure">
-              {captcha
-                ? <img className="imsCaptchaImage" src={captcha} alt="CAPTCHA supplied by NSUT IMS" />
-                : <div className="imsCaptchaPlaceholder">{captchaLoading
-                    ? <><Loader2 className="imsSpin" size={17}/> Loading CAPTCHA…</>
-                    : <><span>CAPTCHA unavailable</span><button type="button" onClick={() => void newCaptcha()} disabled={loading}>Try again</button></>}</div>}
-            </div>
-            <input id="imsCaptchaInput" className="imsCaptchaInput" ref={captchaRef} value={captchaText} onChange={e => setCaptchaText(e.target.value)} required placeholder="Type the characters you see" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="go" aria-describedby="imsCaptchaHint" />
-            {!minimalGate && <small className="imsCaptchaHint" id="imsCaptchaHint">Wrong code? Only the image reloads — your details stay.</small>}
-            {!minimalGate && <p className="imsCaptchaNote">This code is IMS&apos;s own — NsutNest never solves it. Enter it once and, while this tab stays open, IMS will not ask again for about 12 hours.</p>}
-          </>}
         </>}
         {error && <div className="imsGateError" role="alert">{error}</div>}
-        <button className="imsGateSubmit" type="submit" disabled={loading || captchaLoading || !canConfirm || (confirmation ? !confirmation.sessionId : !sessionId || (captchaRequired && !captcha))}>
+        <button className="imsGateSubmit" type="submit" disabled={loading || captchaLoading || !canConfirm}>
           {loading
             ? <><Loader2 className="imsSpin" size={17}/> {confirmation ? "Loading selected attendance…" : syncing ? (printing ? "Signing in and opening the printout…" : "Signing in and updating attendance…") : "Signing in…"}</>
             : confirmation ? "Confirm & load attendance" : syncing ? (printing ? "Sign in & print profile" : "Refresh attendance") : "Sign in"}
         </button>
         {syncing && !confirmation && <button className="imsGateCancel" type="button" onClick={cancelResync}>Cancel refresh</button>}
-        {!confirmation && !minimalGate && <p className="imsGateFoot"><ShieldCheck size={13} aria-hidden="true" /> You type the CAPTCHA yourself — your password goes only to NSUT IMS.</p>}
+        {!confirmation && !minimalGate && <p className="imsGateFoot"><ShieldCheck size={13} aria-hidden="true" /> The CAPTCHA is read automatically — your password goes only to NSUT IMS.</p>}
       </form>
       </div>
     </div>}
