@@ -147,8 +147,9 @@ publish only if you have permission and it is appropriate to do so.
 
 The site now asks each visitor to sign in to their own NSUT IMS account and shows the
 attendance data returned by IMS. The attendance panel no longer invents percentages from
-result/SGPA data. CAPTCHA solving is manual: the backend displays the CAPTCHA from the
-same temporary IMS browser session and the student types it in.
+result/SGPA data. The backend reads the CAPTCHA itself: it runs a small Tesseract digit
+model over the image returned by the temporary IMS browser session, so the student never
+types it.
 
 ### Live IMS attendance
 
@@ -156,22 +157,23 @@ same temporary IMS browser session and the student types it in.
 2. Run `npm run dev` and open `http://localhost:3000`.
 
 The `/api/ims/session` endpoint fetches the IMS login form and CAPTCHA using HTTP requests; it
-does not launch a browser or require a Chromium installation. The `/api/ims/attendance`
-endpoint submits the student-entered CAPTCHA and credentials, follows the IMS pages, and parses
-the attendance tables. Short-lived IMS cookies and form state are kept in an HttpOnly,
+does not launch a browser or require a Chromium installation. It reads the CAPTCHA image with
+`tesseract.js` and the digit model in `lib/tessdata/`, then returns the text. The
+`/api/ims/attendance` endpoint submits the credentials with that text, retries a misread CAPTCHA
+up to three times with a fresh session, follows the IMS pages, and parses the attendance tables. Short-lived IMS cookies and form state are kept in an HttpOnly,
 three-minute browser cookie so the flow does not rely on a server process retaining memory.
 The handler reads the academic-year and semester options from IMS and asks the student to
 confirm them if the current period cannot be identified reliably. The IMS password is only
 sent to the IMS login endpoint and is never written to logs. Parsed attendance is kept
-in `localStorage` so the site stays signed in on that device across restarts — one CAPTCHA per
-sync instead of one per visit — and is cleared by logging out. The dashboard labels a snapshot
+in `localStorage` so the site stays signed in on that device across restarts — one auto sign-in
+per sync instead of one per visit — and is cleared by logging out. The dashboard labels a snapshot
 "Live IMS" for six hours after a sync and "Saved attendance" afterwards, and the account banner
 offers **Sync again**, which refreshes the data without discarding the saved snapshot; the
 attendance panel's **Refresh from IMS** does the same. Both go through `/api/ims/refresh`,
-which first reuses the authenticated IMS cookies and only asks for a new CAPTCHA when IMS has
-dropped that session — a saved snapshot therefore refreshes without a fresh login. When the ID
-and password are saved on the device, the refresh card asks for the CAPTCHA alone and submits
-the saved pair behind it; without them it asks for the full sign-in. The refresh also stops
+which first reuses the authenticated IMS cookies and only signs in again when IMS has dropped
+that session — a saved snapshot therefore refreshes without a fresh login. When the ID and
+password are saved on the device, the app signs in by itself with the server-read CAPTCHA;
+without them it asks for the full sign-in. The refresh also stops
 reading IMS pages as soon as the attendance dropdowns are on screen, so a click resolves in a
 few portal requests instead of walking every frame from the login flow. Because the
 saved payload contains personal attendance, it is device- and browser-profile-local and is not
@@ -181,7 +183,7 @@ sign-in before it can be shown alongside that student's published results.
 The sign-in form always keeps the IMS ID and password on the current device, in `localStorage`
 (`nsutnest_ims_roll`, `nsutnest_ims_password`) as plain text. There is no remember-me toggle:
 the pair is saved as it is typed, so every later visit, every attendance refresh and the
-admit-card page ask only for the CAPTCHA. Keeping it tab-scoped instead left the admit-card page
+admit-card page sign in without the CAPTCHA. Keeping it tab-scoped instead left the admit-card page
 with nothing to generate from once the tab closed. Every field edit follows, **Use a different
 account** clears both, and logging out erases them too. A shared machine therefore sees the saved
 password until someone signs out, so the browser's own password manager remains the safer option.
@@ -191,15 +193,16 @@ reads as an opaque token rather than base64 JSON full of the student's portal co
 variable in the deployment environment; without it the cookie keeps working but stays readable.
 #### Can students sign in with only ID and password?
 
-Not today. Checked in October 2026: `imsnsit.org` publishes no API, no partner
-integration and no documented automated-verification mechanism, and the only public
-integrations that skip the CAPTCHA are third-party scrapers, which are not authorisation.
-NsutNest therefore keeps the human-read CAPTCHA and does not solve, bypass or outsource it.
+Not without a CAPTCHA. Checked in October 2026: `imsnsit.org` publishes no API, no partner
+integration and no documented automated-verification mechanism. NsutNest reads the CAPTCHA
+image on the server with Tesseract OCR (digit model from the MIT-licensed hajiriOS project)
+and retries a misread image with a fresh session, up to three times. This is still an
+automated read of the portal's CAPTCHA; if IMS changes its terms or image style it can stop
+working, and the sign-in card has no manual CAPTCHA fallback.
 
-The login form renders from a server flag (`captchaRequired` in the
-`/api/ims/session` response, always `true` today) rather than assuming a CAPTCHA forever:
-if IMS ever issues an authorised token or API key, the backend can exchange it and flip that
-flag, and the form collapses to just ID and password without any other UI change.
+The login card still reads `captchaRequired` from the `/api/ims/session` response (always
+`true` today). If IMS ever issues an authorised token or API key, the backend can exchange it
+and skip the OCR step.
 
 #### Sign-in security
 

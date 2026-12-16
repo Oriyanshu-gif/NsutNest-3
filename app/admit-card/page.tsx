@@ -77,11 +77,11 @@ function AdmitCardBody() {
       });
       const body = await response.json() as Partial<StoredAdmitCard> & { error?: string; needsLogin?: boolean };
       // No IMS session on this device yet (or it lapsed): the sign-in card is the
-      // only way forward, because only the student can read the CAPTCHA.
+      // only way forward.
       if (!response.ok && (response.status === 401 || body.needsLogin)) {
         attemptsRef.current += 1;
         if (attemptsRef.current > 2) {
-          setError("IMS did not accept the sign-in. Open the sign-in card, enter the CAPTCHA, then generate again.");
+          setError("IMS did not accept the sign-in. Open the sign-in card, sign in, then generate again.");
           setBusy(false);
           return;
         }
@@ -253,14 +253,14 @@ function AdmitCardBody() {
       )}
 
       {/* No saved sign-in on this device. A password alone cannot help here: IMS
-          only hands over the card to a session the student created with a CAPTCHA,
-          so first-timers get the three steps instead of a dead-end field. */}
+          only hands over the card to a signed-in IMS session, so first-timers get
+          the three steps instead of a dead-end field. */}
       {!card && !busy && !secret && (
         <div className="myProfileEmpty">
           <span className="myProfileEmptyIcon"><FileText size={30} /></span>
           <h2>First time? One IMS sign-in and the card is yours</h2>
           <ol className="admitCardSteps">
-            <li>Sign in with your IMS roll number and password, then type the CAPTCHA IMS shows.</li>
+            <li>Sign in with your IMS roll number and password — the CAPTCHA is read for you.</li>
             <li>The card generates by itself and opens the print dialog — pick <b>Save as PDF</b>.</li>
             <li>It is saved on this device, so it opens again later without another sign-in.</li>
           </ol>
