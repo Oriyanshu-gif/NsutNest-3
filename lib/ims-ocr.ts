@@ -20,7 +20,10 @@ export async function solveCaptchaImage(bytes: Buffer): Promise<string> {
     throw error;
   });
   try {
-    const { data } = await worker.recognize(bytes);
+    // A stuck worker must not hold the sign-in route open until its timeout.
+    const reading = worker.recognize(bytes);
+    const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('OCR timed out')), 10_000));
+    const { data } = await Promise.race([reading, timeout]);
     return data.text.replace(/\D/g, '');
   } catch (error) {
     ready = null;
